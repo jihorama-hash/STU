@@ -1,0 +1,933 @@
+{
+  "schema": "stu_vehicle_gate_lines_v1",
+  "created_at": "2026-11-13T00:58:28.643Z",
+  "coordinate_system": "source pixel of each clip mid frame (3840x2160); same frames as jaywalk_roi_2026-11-11.json",
+  "lines_per_clip": 6,
+  "count_rule": "vehicle-side tracks (car, bus, motorcycle): foot point (bbox bottom-center) path crosses segment p1-p2; counted when movement dot count_direction > 0; opposite-direction crossings recorded separately as reverse",
+  "lane_meaning": {
+    "in": "entering the roundabout (arrow toward roundabout)",
+    "out": "leaving the roundabout (arrow toward frame edge)"
+  },
+  "clips": {
+    "DJI_0481": {
+      "image_name": "DJI_0481_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1763.7,
+        984.4
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            864.6,
+            564.2
+          ],
+          "p2": [
+            629.2,
+            728.6
+          ],
+          "count_direction": [
+            0.5726,
+            0.8199
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1047.3,
+            513.5
+          ],
+          "p2": [
+            1179.2,
+            231.4
+          ],
+          "count_direction": [
+            -0.9059,
+            -0.4236
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            998.6,
+            1562.8
+          ],
+          "p2": [
+            1264.4,
+            1814.5
+          ],
+          "count_direction": [
+            0.6876,
+            -0.7261
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            917.4,
+            1489.7
+          ],
+          "p2": [
+            592.6,
+            1199.5
+          ],
+          "count_direction": [
+            -0.6663,
+            0.7457
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3005.8,
+            1528.3
+          ],
+          "p2": [
+            3103.3,
+            1406.5
+          ],
+          "count_direction": [
+            -0.7807,
+            -0.6249
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2551.2,
+            1319.2
+          ],
+          "p2": [
+            2459.9,
+            1568.9
+          ],
+          "count_direction": [
+            0.9392,
+            0.3434
+          ]
+        }
+      }
+    },
+    "DJI_0482": {
+      "image_name": "DJI_0482_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1802.3,
+        935.6
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            922.7,
+            513.5
+          ],
+          "p2": [
+            687.4,
+            681.3
+          ],
+          "count_direction": [
+            0.5806,
+            0.8142
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1065.9,
+            433.7
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.8605,
+            -0.5095
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            967.7,
+            1491.4
+          ],
+          "p2": [
+            1274.5,
+            1761.4
+          ],
+          "count_direction": [
+            0.6606,
+            -0.7507
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            928.8,
+            1458.7
+          ],
+          "p2": [
+            595.3,
+            1151.8
+          ],
+          "count_direction": [
+            -0.6772,
+            0.7358
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3031.9,
+            1475
+          ],
+          "p2": [
+            3128.1,
+            1346.1
+          ],
+          "count_direction": [
+            -0.8014,
+            -0.5981
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2624.3,
+            1292.9
+          ],
+          "p2": [
+            2551.2,
+            1530.3
+          ],
+          "count_direction": [
+            0.9557,
+            0.2943
+          ]
+        }
+      }
+    },
+    "DJI_0483": {
+      "image_name": "DJI_0483_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1812.4,
+        933.6
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            922.7,
+            513.5
+          ],
+          "p2": [
+            687.4,
+            681.3
+          ],
+          "count_direction": [
+            0.5806,
+            0.8142
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1065.9,
+            433.7
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.8605,
+            -0.5095
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            967.7,
+            1491.4
+          ],
+          "p2": [
+            1274.5,
+            1761.4
+          ],
+          "count_direction": [
+            0.6606,
+            -0.7507
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            928.8,
+            1458.7
+          ],
+          "p2": [
+            595.3,
+            1151.8
+          ],
+          "count_direction": [
+            -0.6772,
+            0.7358
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3064.7,
+            1483.6
+          ],
+          "p2": [
+            3128.1,
+            1346.1
+          ],
+          "count_direction": [
+            -0.9081,
+            -0.4187
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2624.3,
+            1280.7
+          ],
+          "p2": [
+            2551.2,
+            1532.3
+          ],
+          "count_direction": [
+            0.9603,
+            0.279
+          ]
+        }
+      }
+    },
+    "DJI_0484": {
+      "image_name": "DJI_0484_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1897.7,
+        966.1
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            927.5,
+            479
+          ],
+          "p2": [
+            687.4,
+            681.3
+          ],
+          "count_direction": [
+            0.6443,
+            0.7647
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1094,
+            464.8
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.9187,
+            -0.395
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            1037.1,
+            1554.7
+          ],
+          "p2": [
+            1313.2,
+            1824.6
+          ],
+          "count_direction": [
+            0.699,
+            -0.7151
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            937.7,
+            1562.8
+          ],
+          "p2": [
+            671.8,
+            1248.2
+          ],
+          "count_direction": [
+            -0.7637,
+            0.6455
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3107.3,
+            1471.5
+          ],
+          "p2": [
+            3192.6,
+            1341.6
+          ],
+          "count_direction": [
+            -0.8359,
+            -0.5489
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2668.9,
+            1256.3
+          ],
+          "p2": [
+            2575.6,
+            1499.9
+          ],
+          "count_direction": [
+            0.9338,
+            0.3577
+          ]
+        }
+      }
+    },
+    "DJI_0485": {
+      "image_name": "DJI_0485_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1863.2,
+        988.4
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            917.4,
+            509.4
+          ],
+          "p2": [
+            688,
+            716.4
+          ],
+          "count_direction": [
+            0.6699,
+            0.7424
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1118.3,
+            525.7
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.9618,
+            -0.2738
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            1037.1,
+            1554.7
+          ],
+          "p2": [
+            1337.5,
+            1830.7
+          ],
+          "count_direction": [
+            0.6766,
+            -0.7364
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            937.7,
+            1562.8
+          ],
+          "p2": [
+            671.8,
+            1248.2
+          ],
+          "count_direction": [
+            -0.7637,
+            0.6455
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3097.2,
+            1503.9
+          ],
+          "p2": [
+            3194.6,
+            1357.8
+          ],
+          "count_direction": [
+            -0.8321,
+            -0.5547
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2642.5,
+            1290.8
+          ],
+          "p2": [
+            2539,
+            1560.8
+          ],
+          "count_direction": [
+            0.9337,
+            0.3579
+          ]
+        }
+      }
+    },
+    "DJI_0486": {
+      "image_name": "DJI_0486_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1879.4,
+        986.4
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            917.4,
+            509.4
+          ],
+          "p2": [
+            688,
+            716.4
+          ],
+          "count_direction": [
+            0.6699,
+            0.7424
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1118.3,
+            525.7
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.9618,
+            -0.2738
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            1037.1,
+            1554.7
+          ],
+          "p2": [
+            1337.5,
+            1830.7
+          ],
+          "count_direction": [
+            0.6766,
+            -0.7364
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            937.7,
+            1562.8
+          ],
+          "p2": [
+            671.8,
+            1248.2
+          ],
+          "count_direction": [
+            -0.7637,
+            0.6455
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3103.3,
+            1530.3
+          ],
+          "p2": [
+            3196.6,
+            1394.3
+          ],
+          "count_direction": [
+            -0.8246,
+            -0.5657
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2642.5,
+            1290.8
+          ],
+          "p2": [
+            2539,
+            1560.8
+          ],
+          "count_direction": [
+            0.9337,
+            0.3579
+          ]
+        }
+      }
+    },
+    "DJI_0487": {
+      "image_name": "DJI_0487_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1895.6,
+        986.4
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            917.4,
+            509.4
+          ],
+          "p2": [
+            688,
+            716.4
+          ],
+          "count_direction": [
+            0.6699,
+            0.7424
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1118.3,
+            525.7
+          ],
+          "p2": [
+            1217.3,
+            178
+          ],
+          "count_direction": [
+            -0.9618,
+            -0.2738
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            1037.1,
+            1554.7
+          ],
+          "p2": [
+            1370,
+            1842.9
+          ],
+          "count_direction": [
+            0.6545,
+            -0.756
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            937.7,
+            1562.8
+          ],
+          "p2": [
+            671.8,
+            1248.2
+          ],
+          "count_direction": [
+            -0.7637,
+            0.6455
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3129.6,
+            1503.9
+          ],
+          "p2": [
+            3216.9,
+            1353.7
+          ],
+          "count_direction": [
+            -0.8646,
+            -0.5025
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2642.5,
+            1290.8
+          ],
+          "p2": [
+            2539,
+            1560.8
+          ],
+          "count_direction": [
+            0.9337,
+            0.3579
+          ]
+        }
+      }
+    },
+    "DJI_0488": {
+      "image_name": "DJI_0488_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "roundabout_center": [
+        1905.8,
+        911.3
+      ],
+      "lines": {
+        "northwest_in": {
+          "approach": "northwest",
+          "lane": "in",
+          "name": "북서 진입",
+          "p1": [
+            988.4,
+            460.7
+          ],
+          "p2": [
+            688,
+            716.4
+          ],
+          "count_direction": [
+            0.6482,
+            0.7615
+          ]
+        },
+        "northwest_out": {
+          "approach": "northwest",
+          "lane": "out",
+          "name": "북서 진출",
+          "p1": [
+            1087.9,
+            446.5
+          ],
+          "p2": [
+            1225.9,
+            125.8
+          ],
+          "count_direction": [
+            -0.9186,
+            -0.3953
+          ]
+        },
+        "southwest_in": {
+          "approach": "southwest",
+          "lane": "in",
+          "name": "남서 진입",
+          "p1": [
+            1020.9,
+            1526.3
+          ],
+          "p2": [
+            1370,
+            1842.9
+          ],
+          "count_direction": [
+            0.6718,
+            -0.7407
+          ]
+        },
+        "southwest_out": {
+          "approach": "southwest",
+          "lane": "out",
+          "name": "남서 진출",
+          "p1": [
+            937.7,
+            1562.8
+          ],
+          "p2": [
+            629.2,
+            1173.1
+          ],
+          "count_direction": [
+            -0.7841,
+            0.6207
+          ]
+        },
+        "east_in": {
+          "approach": "east",
+          "lane": "in",
+          "name": "동측 진입",
+          "p1": [
+            3164.1,
+            1439
+          ],
+          "p2": [
+            3269.7,
+            1296.9
+          ],
+          "count_direction": [
+            -0.8026,
+            -0.5965
+          ]
+        },
+        "east_out": {
+          "approach": "east",
+          "lane": "out",
+          "name": "동측 진출",
+          "p1": [
+            2679.1,
+            1207.6
+          ],
+          "p2": [
+            2575.6,
+            1520.2
+          ],
+          "count_direction": [
+            0.9493,
+            0.3143
+          ]
+        }
+      }
+    }
+  }
+}

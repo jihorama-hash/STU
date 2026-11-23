@@ -1,0 +1,8 @@
+{
+  "schema": "stu_jaywalk_roi_copy_meta_v1",
+  "source_path": "/mnt/c/For_Study/STU/jaywalk_roi_2026-11-11.json",
+  "copied_path": "data/calibration/jaywalk_roi_2026-11-11.json",
+  "source_sha256": "e60568b9d0a8d812677bfca3a11f017c0de4846faeef0ddd1e4954f92ccb13d6",
+  "copied_sha256": "e60568b9d0a8d812677bfca3a11f017c0de4846faeef0ddd1e4954f92ccb13d6",
+  "copied_on": "2026-11-13"
+}

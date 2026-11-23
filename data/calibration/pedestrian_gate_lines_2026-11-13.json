@@ -1,0 +1,516 @@
+{
+  "schema": "stu_pedestrian_gate_lines_v1",
+  "created_at": "2026-11-13T01:44:08.255273+00:00",
+  "coordinate_system": "source pixel of each clip mid frame (3840x2160)",
+  "lines_per_clip": 3,
+  "count_rule": "person and bicycle foot-point paths cross each finite centerline; one count per track per line; count plus reverse is pedestrian volume",
+  "source_roi": "data/calibration/jaywalk_roi_2026-11-11.json",
+  "source_roi_sha256": "e60568b9d0a8d812677bfca3a11f017c0de4846faeef0ddd1e4954f92ccb13d6",
+  "count_direction_note": "arbitrary unit normal; direction is not interpreted for pedestrian volume",
+  "clips": {
+    "DJI_0481": {
+      "image_name": "DJI_0481_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1088.25,
+            456.20000000000005
+          ],
+          "p2": [
+            1294.15,
+            612.4
+          ],
+          "count_direction": [
+            -0.6043864813742313,
+            0.7966912709023966
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            870.0,
+            1550.65
+          ],
+          "p2": [
+            1179.35,
+            1318.95
+          ],
+          "count_direction": [
+            0.5994824101670491,
+            0.8003879308812109
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            2901.75,
+            1511.65
+          ],
+          "p2": [
+            3249.55,
+            1635.8
+          ],
+          "count_direction": [
+            -0.33618200715471946,
+            0.9417970365558729
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0482": {
+      "image_name": "DJI_0482_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1100.7,
+            393.1
+          ],
+          "p2": [
+            1345.85,
+            546.2
+          ],
+          "count_direction": [
+            -0.5297034597336006,
+            0.8481829076008627
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1193.8,
+            1275.55
+          ],
+          "p2": [
+            894.85,
+            1508.25
+          ],
+          "count_direction": [
+            -0.6142420957832162,
+            -0.789117638738257
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            2989.7,
+            1466.9
+          ],
+          "p2": [
+            3282.4,
+            1590.0
+          ],
+          "count_direction": [
+            -0.38767682997531777,
+            0.9217953544579667
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0483": {
+      "image_name": "DJI_0483_mid_roi_preview.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1104.8,
+            396.2
+          ],
+          "p2": [
+            1367.55,
+            575.2
+          ],
+          "count_direction": [
+            -0.5630195852454837,
+            0.8264435532025183
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            859.7,
+            1548.65
+          ],
+          "p2": [
+            1247.6,
+            1291.0
+          ],
+          "count_direction": [
+            0.553287044553671,
+            0.8329906640107464
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3014.5,
+            1464.8000000000002
+          ],
+          "p2": [
+            3297.95,
+            1584.8
+          ],
+          "count_direction": [
+            -0.38985724673662464,
+            0.9208753048958033
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0484": {
+      "image_name": "DJI_0484_mid_roi_preview.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1184.5,
+            450.0
+          ],
+          "p2": [
+            1448.3,
+            608.25
+          ],
+          "count_direction": [
+            -0.5144240469033677,
+            0.8575359467495002
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1301.35,
+            1309.65
+          ],
+          "p2": [
+            1012.75,
+            1521.75
+          ],
+          "count_direction": [
+            -0.5921985472872523,
+            -0.8057920827303208
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3038.25,
+            1446.2
+          ],
+          "p2": [
+            3348.6000000000004,
+            1567.25
+          ],
+          "count_direction": [
+            -0.363380451739079,
+            0.9316408359952363
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0485": {
+      "image_name": "DJI_0485_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1185.55,
+            466.55
+          ],
+          "p2": [
+            1449.3500000000001,
+            615.5
+          ],
+          "count_direction": [
+            -0.4916710770441268,
+            0.8707810011697936
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1311.7,
+            1297.25
+          ],
+          "p2": [
+            985.85,
+            1553.8000000000002
+          ],
+          "count_direction": [
+            -0.6186039484641008,
+            -0.7857029686494917
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3005.2,
+            1482.4
+          ],
+          "p2": [
+            3308.3,
+            1594.1
+          ],
+          "count_direction": [
+            -0.34579143336778767,
+            0.9383114006604901
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0486": {
+      "image_name": "DJI_0486_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1186.55,
+            460.35
+          ],
+          "p2": [
+            1465.85,
+            631.05
+          ],
+          "count_direction": [
+            -0.5214870807710601,
+            0.8532591778521214
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1329.35,
+            1318.9499999999998
+          ],
+          "p2": [
+            980.7,
+            1584.8000000000002
+          ],
+          "count_direction": [
+            -0.606348966974027,
+            -0.7951986734455299
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3006.2,
+            1495.85
+          ],
+          "p2": [
+            3328.95,
+            1613.8
+          ],
+          "count_direction": [
+            -0.343249730672308,
+            0.939244176129609
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0487": {
+      "image_name": "DJI_0487_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1165.85,
+            458.29999999999995
+          ],
+          "p2": [
+            1471.0500000000002,
+            613.45
+          ],
+          "count_direction": [
+            -0.4531621038121707,
+            0.8914281281564584
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1334.45,
+            1316.9
+          ],
+          "p2": [
+            997.25,
+            1577.6
+          ],
+          "count_direction": [
+            -0.6116478017212124,
+            -0.7911301831238702
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3051.75,
+            1489.65
+          ],
+          "p2": [
+            3357.95,
+            1601.35
+          ],
+          "count_direction": [
+            -0.3427036164786607,
+            0.9394435753425785
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    },
+    "DJI_0488": {
+      "image_name": "DJI_0488_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "lines": {
+        "crosswalk_northwest": {
+          "approach": "northwest",
+          "name": "북서 횡단보도",
+          "p1": [
+            1157.55,
+            369.3
+          ],
+          "p2": [
+            1429.65,
+            540.0
+          ],
+          "count_direction": [
+            -0.5314253699467733,
+            0.8471051151875635
+          ],
+          "source_polygon": "crosswalk_northwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_southwest": {
+          "approach": "southwest",
+          "name": "남서 횡단보도",
+          "p1": [
+            1307.55,
+            1244.45
+          ],
+          "p2": [
+            1003.45,
+            1506.2
+          ],
+          "count_direction": [
+            -0.652360132307351,
+            -0.757909135567012
+          ],
+          "source_polygon": "crosswalk_southwest",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        },
+        "crosswalk_east": {
+          "approach": "east",
+          "name": "동측 횡단보도",
+          "p1": [
+            3072.45,
+            1421.35
+          ],
+          "p2": [
+            3393.1499999999996,
+            1540.35
+          ],
+          "count_direction": [
+            -0.3478855725852038,
+            0.9375370010762588
+          ],
+          "source_polygon": "crosswalk_east",
+          "source_vertex_rule": "p1=midpoint(P1,P4); p2=midpoint(P2,P3); unbuffered points[0:4]"
+        }
+      }
+    }
+  }
+}

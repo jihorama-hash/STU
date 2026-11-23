@@ -1,0 +1,12 @@
+{
+  "schema": "stu_pedestrian_gate_lines_meta_v1",
+  "generated_at": "2026-11-13T01:44:08.255273+00:00",
+  "git_head": "4f3c0007b08c088f806e1ca99aa7aa6255b42ee4",
+  "script": "scripts/diagnostics/build_task009_pedestrian_gates.py",
+  "script_sha256": "9dd10e3fc65dc435c6720f128bf70c5b7a87d18ec02f0eaddceeddd3979f1d1c",
+  "source_roi": "data/calibration/jaywalk_roi_2026-11-11.json",
+  "source_roi_sha256": "e60568b9d0a8d812677bfca3a11f017c0de4846faeef0ddd1e4954f92ccb13d6",
+  "output_sha256": "50b969b0e5eec513ab5d35efffe3dabd7cb30e20af43c6b05fef643041e5bc6a",
+  "coordinate_system": "source pixel of each clip mid frame (3840x2160)",
+  "unit": "source_pixel"
+}

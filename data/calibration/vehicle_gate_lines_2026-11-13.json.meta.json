@@ -1,0 +1,9 @@
+{
+  "schema": "stu_vehicle_gate_lines_copy_meta_v1",
+  "source_path": "/mnt/c/For_Study/STU/vehicle_gate_lines_2026-11-13.json",
+  "copied_path": "data/calibration/vehicle_gate_lines_2026-11-13.json",
+  "source_sha256": "0125041cf6f7e04d66fb2fc3f1eeb7ddb42a892d8911837c9a52522380c97234",
+  "copied_sha256": "0125041cf6f7e04d66fb2fc3f1eeb7ddb42a892d8911837c9a52522380c97234",
+  "coordinate_system": "per-clip mid-frame source pixel (3840x2160)",
+  "copied_on": "2026-11-13"
+}
