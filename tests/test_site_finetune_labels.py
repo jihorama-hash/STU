@@ -21,9 +21,38 @@ from roundabout.site_finetune_labels import (
     validate_box_in_polygon,
     validate_label_record,
 )
+from roundabout.site_finetune_dataset import intersect_box, yolo_xywh
 
 
 class SiteFinetuneLabelsTestCase(unittest.TestCase):
+    def test_frozen_frame_list_excludes_test_r01_and_boundary_buffers(self) -> None:
+        root = Path(__file__).resolve().parents[1]
+        whitelist = load_frame_whitelist(
+            root / "data/training_labels/site_finetune_r01_v1/frame_list.csv"
+        )
+        forbidden = [
+            ("DJI_0486", 100),
+            ("DJI_0482", 3896), ("DJI_0482", 3897), ("DJI_0482", 6293),
+            ("DJI_0485", 8417), ("DJI_0485", 8500),
+            ("DJI_0487", 0), ("DJI_0487", 299), ("DJI_0487", 8421),
+            ("DJI_0488", 0), ("DJI_0488", 299),
+        ]
+        for clip, frame in forbidden:
+            with self.subTest(clip=clip, frame=frame):
+                with self.assertRaises(LabelValidationError):
+                    assert_frame_allowed(whitelist, clip, frame)
+
+    def test_tile_coordinate_conversion_and_visible_fraction(self) -> None:
+        box = {"x1": 900, "y1": 100, "x2": 1100, "y2": 300}
+        clipped = intersect_box(box, (1000, 0, 2024, 1024))
+        self.assertIsNotNone(clipped)
+        local, fraction, center = clipped
+        self.assertEqual(local, (0, 100, 100, 300))
+        self.assertEqual(fraction, 0.5)
+        self.assertEqual(center, (50, 200))
+        self.assertEqual(yolo_xywh(local, 1024, 1024), (50 / 1024, 200 / 1024,
+                                                          100 / 1024, 200 / 1024))
+
     def test_duplicate_object_ids_are_reassigned_without_changing_box_data(self) -> None:
         boxes = [
             {"object_id": "DJI_0481_273_10", "x1": 1, "y1": 2, "x2": 9,
@@ -115,6 +144,20 @@ class SiteFinetuneLabelsTestCase(unittest.TestCase):
         masked = mask_outside_polygon(frame, polygon, boxes)
         self.assertTrue(np.all(masked[1, 1] == 96))
         self.assertTrue(np.all(masked[3, 3] == 200))
+
+    def test_dropped_edge_fragment_is_gray_but_retained_overlapping_box_stays_visible(self) -> None:
+        frame = np.full((8, 8, 3), 210, dtype=np.uint8)
+        polygon = np.full((8, 8), 255, dtype=np.uint8)
+        # The first box is the visible fragment of an edge box rejected below
+        # the 50% retention threshold; the second is a separately retained GT.
+        boxes = [
+            {"x1": 1, "y1": 1, "x2": 6, "y2": 6, "ignore": True},
+            {"x1": 4, "y1": 4, "x2": 8, "y2": 8, "ignore": False},
+        ]
+        masked = mask_outside_polygon(frame, polygon, boxes, gray=96)
+        self.assertTrue(np.all(masked[1:4, 1:4] == 96))
+        self.assertTrue(np.all(masked[4:6, 4:6] == 210))
+        self.assertTrue(np.all(masked[6:8, 6:8] == 210))
 
     def test_label_format_checks_bounds_class_and_attributes(self) -> None:
         record = {
