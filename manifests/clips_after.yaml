@@ -1,0 +1,13 @@
+# Fill only after the improvement-after media arrive. Structure matches clips.yaml.
+site:
+  hover_group: AFTER
+  altitude_agl_m: null
+  scale_m_per_px: null
+  scale_verified: false
+  registration_ref: null
+clips: []
+observation:
+  total_duration_s: null
+  notes: "Populate clip_id, usable duration, FPS, resolution, start time, removals, and gaps after source audit."
+telemetry:
+  source_manifest: raw_telemetry_after.csv
