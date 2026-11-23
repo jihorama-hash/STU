@@ -106,12 +106,16 @@ raw detections
 
 ## 현재 상태
 
-2026-11-09 기준, R01 GT v1과 TASK-006/007 기준선을 보존한 채 TASK-008 GT v2 재검토 파일을 검증하고 canonical snapshot 및 SHA-256을 생성했다. v2는 964 observations, 6 skips, 110 ignore, 평가 분모 854이며 단일 검토자이므로 `draft`다. 기존 TASK-007 detections와 TASK-006 `_02` tracker 결과를 GPU 재실행 없이 재채점했고 v1 회귀 검사를 통과했다. TASK-008은 완료했다. 30-anchor 일관성 점검은 2026-11-09 사용자 결정으로 보류했으며, GT v2의 검토자 내 일관성은 미측정이다.
+2026-11-13 기준, R01 GT v1과 TASK-006/007 기준선을 보존한 채 TASK-008 GT v2 재검토 파일을 검증하고 canonical snapshot 및 SHA-256을 생성했다. v2는 964 observations, 6 skips, 110 ignore, 평가 분모 854이며 단일 검토자이므로 `draft`다. 기존 TASK-007 detections와 TASK-006 `_02` tracker 결과를 GPU 재실행 없이 재채점했고 v1 회귀 검사를 통과했다. TASK-008은 완료했다. 30-anchor 일관성 점검은 2026-11-09 사용자 결정으로 보류했으며, GT v2의 검토자 내 일관성은 미측정이다.
+
+TASK-009 개선 전 분석은 8클립 기준으로 산출했다. 회귀 기준은 유지 트랙 1,925개, 차량 진입 113회·진출 173회, 자동 보행량 321회, PET v2 64 px 상호작용 39건·PET<1.5초 11건이다. 차량량은 원인 미확정에 따라 진입~진출 범위로 보고한다. TASK-011 개선 후 분석 파이프라인·설정·비교 도구 준비는 완료했고, 개선 후 영상·SRT·ROI·기준선·차도 마스크 입력을 기다린다. 생성 이미지와 분석 결과는 `outputs/`에 보존하며 Git에 포함하지 않는다.
 
 | 기능 | 상태 |
 |---|---|
 | 슬라이스 검출, 클래스별 ByteTrack, 필터, 분절 병합 | 구현(`src/roundabout/`) |
-| ROI 순차점유 PET, 국소 일정속도 TTC 후보 | 구현, 잠정값 |
+| ROI 순차점유 PET, 경로 교차점 PET v2, 국소 일정속도 TTC 후보 | 구현, PET v2는 설정·보정 규칙과 회귀값 기록 완료; 자동 산출값 |
+| 개선 전후 비교 | 파이프라인·비교표·Wilson/Newcombe 및 정확 율비 CI 구현; 개선 후 입력 대기 |
+| 열지도 | 클립별·통합 PET heatmap 구현; 보고 표현 v6 설정을 단일 설정 파일에 고정 |
 | 중단 후 재개 가능한 배치, 오프라인 데모 | 구현 |
 | 블라인드 객체·가시성 GT | R01 v1 파일 스냅샷: 객체 50행, canonical visibility 구간 143행, canonical 위치관측 960행; 970개 앵커(수동관측 960, 검토 skip 10, 미입력 0); `dataset_status`와 행별 `review_status`는 `draft`; 복사 박스 후보 C004 4826, C005 5186, P006 4706은 육안 미확인; 동결 커밋 `ed724927`을 `main`에 반영하고 annotated tag `gt-r01-v1`을 push 완료 |
 | 프레임별 영상 정합 | 시제품(`scripts/registration/39_register_frames.py`) |
