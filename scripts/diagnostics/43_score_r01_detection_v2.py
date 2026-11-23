@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import argparse
 import hashlib
 import json
 import subprocess
@@ -129,14 +130,14 @@ def confusion_rows(
     return matrix, ignored_rows
 
 
-def write_meta(path: Path, inputs: list[Path], config: dict[str, object]) -> None:
+def write_meta(path: Path, inputs: list[Path], config: dict[str, object], config_path: Path) -> None:
     payload = {
         "generated_at_utc": datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "git_commit": subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip(),
         "analysis_script": "scripts/diagnostics/43_score_r01_detection_v2.py",
         "analysis_script_sha256": sha256(Path(__file__)),
-        "evaluation_config": "configs/evaluation_detection_v2.yaml",
-        "evaluation_config_sha256": sha256(CONFIG_PATH),
+        "evaluation_config": config_path.relative_to(ROOT).as_posix(),
+        "evaluation_config_sha256": sha256(config_path),
         "input_files": {p.relative_to(ROOT).as_posix(): sha256(p) for p in inputs},
         "coordinate_system": "source_pixel",
         "unit": "px",
@@ -148,9 +149,19 @@ def write_meta(path: Path, inputs: list[Path], config: dict[str, object]) -> Non
 
 
 def main() -> int:
-    if OUTPUT_DIR.exists() and any(OUTPUT_DIR.iterdir()):
-        raise FileExistsError(f"Refusing to overwrite v2 detection outputs: {OUTPUT_DIR}")
-    config = yaml.safe_load(CONFIG_PATH.read_text(encoding="utf-8"))
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--config", type=Path, default=CONFIG_PATH)
+    parser.add_argument("--detections", type=Path, default=DETECTION_PATH)
+    parser.add_argument("--output-dir", type=Path, default=OUTPUT_DIR)
+    parser.add_argument("--confidences", type=float, nargs="+", default=None)
+    args = parser.parse_args()
+    config_path = args.config.resolve()
+    detection_path = args.detections.resolve()
+    detection_meta_path = Path(f"{detection_path}.meta.json")
+    output_dir = args.output_dir.resolve()
+    if output_dir.exists() and any(output_dir.iterdir()):
+        raise FileExistsError(f"Refusing to overwrite v2 detection outputs: {output_dir}")
+    config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
     observations_all = [normalized_box_row(row) for row in read_csv(GT_DIR / "gt_observations.csv")]
     observations = [row for row in observations_all if str(row["ignore"]).lower() != "true"]
     ignore_annotations = [
@@ -175,7 +186,7 @@ def main() -> int:
     ))
     expected_frames = sorted(set(grid) | {int(row["frame_index"]) for row in observations})
     config, detection_meta, raw_detections = load_validated_detection_artifact(
-        CONFIG_PATH, DETECTION_PATH, DETECTION_META_PATH
+        config_path, detection_path, detection_meta_path
     )
     detections = [normalized_box_row(row) for row in raw_detections]
     detector_frames = set(int(frame) for frame in detection_meta["frames"]["indices"])
@@ -190,7 +201,8 @@ def main() -> int:
     ignore_rows = [*ignore_annotations, *generated_ignore]
     complete_frames = complete_detection_frames(grid, visibility, observations_all)
     recall_frames = {int(row["frame_index"]) for row in observations}
-    conf_points = [float(value) for value in config["matching"]["confidence_operating_points"]]
+    conf_points = (args.confidences if args.confidences is not None else
+                   [float(value) for value in config["matching"]["confidence_operating_points"]])
     iou_thresholds = [
         float(config["matching"]["iou_thresholds"]["official"]),
         float(config["matching"]["iou_thresholds"]["sensitivity"]),
@@ -275,13 +287,13 @@ def main() -> int:
         complete_gt, complete_detections, complete_set, complete_ignore,
         confidence=conf_points[0], iou_threshold=iou_thresholds[0],
     )
-    OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    output_dir.mkdir(parents=True, exist_ok=True)
     outputs = {
         "metrics_summary.json": {
             "schema_version": "detection_evaluation_v2_rescore",
-            "evaluation_run_id": "r01_detection_only_v2_rescore_20261109_ignorefix",
-            "source_detection_run": "r01_detection_only_20261104_02/A",
-            "source_detection_sha256": sha256(DETECTION_PATH),
+            "evaluation_run_id": config.get("evaluation_run_id", "r01_detection_only_v2_rescore"),
+            "source_detection_run": detection_path.parent.relative_to(ROOT).as_posix(),
+            "source_detection_sha256": sha256(detection_path),
             "gt_dataset_id": manifest["gt_dataset_id"],
             "ground_truth_observations": len(observations),
             "excluded_ignore_observations": len(ignore_annotations),
@@ -318,19 +330,19 @@ def main() -> int:
         "unresolved_ignore_ground_truth.csv": ["gt_object_id", "frame_index", "ignore_reason", "status"],
     }
     for name, value in outputs.items():
-        target = OUTPUT_DIR / name
+        target = output_dir / name
         if name.endswith(".json"):
             target.write_text(json.dumps(value, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         else:
             write_csv(target, fields[name], value)
     inputs = [
-        CONFIG_PATH, DETECTION_PATH, DETECTION_META_PATH, v2_manifest_path,
+        config_path, detection_path, detection_meta_path, v2_manifest_path,
         GT_DIR / "gt_objects.csv", GT_DIR / "gt_visibility_intervals.csv",
         GT_DIR / "gt_observations.csv", GT_DIR / "gt_observation_skips.csv",
     ]
-    for target in (OUTPUT_DIR / name for name in outputs):
-        write_meta(target, inputs, config)
-    print(json.dumps({"output_dir": str(OUTPUT_DIR), "eligible_observations": len(observations),
+    for target in (output_dir / name for name in outputs):
+        write_meta(target, inputs, config, config_path)
+    print(json.dumps({"output_dir": str(output_dir), "eligible_observations": len(observations),
                       "ignore_observations": len(ignore_annotations), "complete_frames": len(complete_frames),
                       "unresolved_ignore_ground_truth": len(unresolved_ignore)}, ensure_ascii=False))
     return 0
