@@ -7,10 +7,22 @@ from roundabout.detect_track import (
     classwise_nms,
     make_slices,
     match_source_details,
+    select_device,
 )
 
 
 class DetectionUtilitiesTest(unittest.TestCase):
+    def test_required_cuda_fails_instead_of_falling_back_to_cpu(self) -> None:
+        with self.assertRaisesRegex(RuntimeError, "CUDA is required"):
+            select_device("0", require_cuda=True, cuda_available=False)
+
+    def test_required_cuda_selects_device_zero(self) -> None:
+        self.assertEqual(select_device("0", require_cuda=True, cuda_available=True), 0)
+
+    def test_required_cuda_rejects_other_device(self) -> None:
+        with self.assertRaisesRegex(ValueError, "requires --device 0"):
+            select_device("1", require_cuda=True, cuda_available=True)
+
     def test_4k_slices_cover_edges(self) -> None:
         slices = make_slices(3840, 2160, 1024, 1024, 0.2)
         self.assertEqual(len(slices), 15)

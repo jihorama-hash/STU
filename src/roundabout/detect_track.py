@@ -4,8 +4,10 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import math
+import subprocess
 import time
 from collections import Counter
 from pathlib import Path
@@ -49,6 +51,29 @@ OUTPUT_FIELDS = [
     "confidence", "x1", "y1", "x2", "y2",
     "center_x", "center_y", "foot_x", "foot_y", "coordinate_system",
 ]
+
+
+def select_device(
+    requested: str, require_cuda: bool, cuda_available: bool
+) -> int | str:
+    """Choose inference device, with an optional hard failure instead of CPU fallback."""
+    if require_cuda and not cuda_available:
+        raise RuntimeError(
+            "CUDA is required for this run, but torch.cuda.is_available() is false"
+        )
+    if require_cuda:
+        if requested != "0":
+            raise ValueError("--require-cuda currently requires --device 0")
+        return 0
+    return int(requested) if cuda_available and requested.isdigit() else "cpu"
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
 
 
 def make_slices(
@@ -187,9 +212,20 @@ def detect_sliced(
 
 def run(args: argparse.Namespace) -> dict[str, object]:
     opencv_runtime = opencv_environment()
+    run_started = time.perf_counter()
     video_path = resolve_project_path(args.video)
     model_path = resolve_project_path(args.model)
     output_dir = resolve_project_path(args.output_dir)
+    device = select_device(args.device, args.require_cuda, torch.cuda.is_available())
+    gpu_name = torch.cuda.get_device_name(device) if isinstance(device, int) else None
+    if not video_path.is_file():
+        raise FileNotFoundError(video_path)
+    if not model_path.is_file():
+        raise FileNotFoundError(model_path)
+    hash_started = time.perf_counter()
+    video_sha256 = sha256_file(video_path)
+    weights_sha256 = sha256_file(model_path)
+    input_hash_seconds = time.perf_counter() - hash_started
     output_dir.mkdir(parents=True, exist_ok=True)
 
     capture = cv2.VideoCapture(str(video_path))
@@ -202,7 +238,6 @@ def run(args: argparse.Namespace) -> dict[str, object]:
     end_frame = math.ceil(args.end_seconds * fps)
     capture.set(cv2.CAP_PROP_POS_FRAMES, start_frame)
 
-    device: int | str = 0 if torch.cuda.is_available() else "cpu"
     model = YOLO(str(model_path))
     profile = CLASS_PROFILES[args.class_profile]
     target_classes = {
@@ -292,11 +327,13 @@ def run(args: argparse.Namespace) -> dict[str, object]:
 
     capture.release()
     elapsed = time.perf_counter() - started
+    output_started = time.perf_counter()
     csv_path = output_dir / "tracks.csv"
     with csv_path.open("w", encoding="utf-8", newline="") as stream:
         writer = csv.DictWriter(stream, fieldnames=OUTPUT_FIELDS)
         writer.writeheader()
         writer.writerows(rows)
+    output_write_seconds = time.perf_counter() - output_started
     parameters = vars(args).copy()
     for name in ("video", "model", "output_dir"):
         parameters[name] = display_project_path(parameters[name])
@@ -305,6 +342,7 @@ def run(args: argparse.Namespace) -> dict[str, object]:
         "video": display_project_path(args.video),
         "model": display_project_path(args.model),
         "device": str(device),
+        "gpu_name": gpu_name,
         "source_fps": fps,
         "effective_fps": fps / args.frame_step,
         "start_seconds": args.start_seconds,
@@ -315,6 +353,9 @@ def run(args: argparse.Namespace) -> dict[str, object]:
         "tracks": len(set(row["track_id"] for row in rows)),
         "class_rows": dict(class_counts),
         "elapsed_seconds": elapsed,
+        "run_wall_seconds": time.perf_counter() - run_started,
+        "input_hash_seconds": input_hash_seconds,
+        "output_write_seconds": output_write_seconds,
         "seconds_per_processed_frame": elapsed / processed if processed else None,
         "parameters": parameters,
         "class_profile": args.class_profile,
@@ -329,6 +370,35 @@ def run(args: argparse.Namespace) -> dict[str, object]:
     }
     (output_dir / "summary.json").write_text(
         json.dumps(summary, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
+    )
+    git_head = subprocess.check_output(
+        ["git", "rev-parse", "HEAD"], cwd=Path(__file__).resolve().parents[2], text=True
+    ).strip()
+    meta = {
+        "schema": "stu_sliced_tracking_run_v1",
+        "git_head": git_head,
+        "script_path": str(Path(__file__).resolve()),
+        "script_sha256": sha256_file(Path(__file__).resolve()),
+        "video_path": str(video_path.resolve()),
+        "video_sha256": video_sha256,
+        "video_size_bytes": video_path.stat().st_size,
+        "weights_path": str(model_path.resolve()),
+        "weights_sha256": weights_sha256,
+        "weights_size_bytes": model_path.stat().st_size,
+        "gpu_name": gpu_name,
+        "device": str(device),
+        "processing_seconds": elapsed,
+        "run_wall_seconds": summary["run_wall_seconds"],
+        "input_hash_seconds": input_hash_seconds,
+        "output_write_seconds": output_write_seconds,
+        "processed_frames": processed,
+        "settings": summary["parameters"],
+        "settings_sha256": hashlib.sha256(
+            json.dumps(summary["parameters"], sort_keys=True, default=str).encode("utf-8")
+        ).hexdigest(),
+    }
+    (output_dir / "meta.json").write_text(
+        json.dumps(meta, ensure_ascii=False, indent=2, default=str), encoding="utf-8"
     )
     print(json.dumps(summary, ensure_ascii=False, indent=2, default=str))
     return summary
@@ -348,6 +418,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--image-size", type=int, default=1024)
     parser.add_argument("--confidence", type=float, default=0.15)
     parser.add_argument("--nms-iou", type=float, default=0.5)
+    parser.add_argument("--device", default="0")
+    parser.add_argument("--require-cuda", action="store_true")
     parser.add_argument("--lost-seconds", type=float, default=3.0)
     parser.add_argument("--matching-threshold", type=float, default=0.8)
     parser.add_argument(

@@ -345,6 +345,8 @@ def main() -> None:
     parser.add_argument("--end-frame", type=int, default=5994)
     parser.add_argument("--confidence", type=float, default=0.01)
     parser.add_argument("--pass-id", default="A")
+    parser.add_argument("--device", type=int, choices=[0], default=0,
+                        help="Use CUDA device 0; CPU is never selected implicitly.")
     parser.add_argument(
         "--allow-cpu", action="store_true",
         help="Allow CPU inference if CUDA is unavailable (default: fail instead).",
@@ -372,6 +374,7 @@ def main() -> None:
             "end_frame": args.end_frame,
             "confidence": args.confidence,
             "pass_id": args.pass_id,
+            "device": args.device,
             "allow_cpu": args.allow_cpu,
             "frame_indices": indices,
         },
