@@ -1,0 +1,126 @@
+{
+  "seed": 20261105,
+  "sample_size": 30,
+  "anchors": [
+    {
+      "gt_object_id": "C001",
+      "frame_index": 4346
+    },
+    {
+      "gt_object_id": "C003",
+      "frame_index": 4466
+    },
+    {
+      "gt_object_id": "C003",
+      "frame_index": 4646
+    },
+    {
+      "gt_object_id": "C004",
+      "frame_index": 4676
+    },
+    {
+      "gt_object_id": "P003",
+      "frame_index": 4406
+    },
+    {
+      "gt_object_id": "P005",
+      "frame_index": 5276
+    },
+    {
+      "gt_object_id": "P006",
+      "frame_index": 4286
+    },
+    {
+      "gt_object_id": "P006",
+      "frame_index": 4766
+    },
+    {
+      "gt_object_id": "P006",
+      "frame_index": 4796
+    },
+    {
+      "gt_object_id": "P007",
+      "frame_index": 4346
+    },
+    {
+      "gt_object_id": "P013",
+      "frame_index": 4302
+    },
+    {
+      "gt_object_id": "P014",
+      "frame_index": 4466
+    },
+    {
+      "gt_object_id": "P016",
+      "frame_index": 4976
+    },
+    {
+      "gt_object_id": "P017",
+      "frame_index": 4826
+    },
+    {
+      "gt_object_id": "P018",
+      "frame_index": 5096
+    },
+    {
+      "gt_object_id": "P020",
+      "frame_index": 5186
+    },
+    {
+      "gt_object_id": "P020",
+      "frame_index": 5396
+    },
+    {
+      "gt_object_id": "P021",
+      "frame_index": 5336
+    },
+    {
+      "gt_object_id": "P022",
+      "frame_index": 5396
+    },
+    {
+      "gt_object_id": "P023",
+      "frame_index": 5336
+    },
+    {
+      "gt_object_id": "P026",
+      "frame_index": 5576
+    },
+    {
+      "gt_object_id": "P026",
+      "frame_index": 5636
+    },
+    {
+      "gt_object_id": "P026",
+      "frame_index": 5876
+    },
+    {
+      "gt_object_id": "P028",
+      "frame_index": 5484
+    },
+    {
+      "gt_object_id": "P028",
+      "frame_index": 5486
+    },
+    {
+      "gt_object_id": "P028",
+      "frame_index": 5816
+    },
+    {
+      "gt_object_id": "P030",
+      "frame_index": 5816
+    },
+    {
+      "gt_object_id": "P032",
+      "frame_index": 5702
+    },
+    {
+      "gt_object_id": "P032",
+      "frame_index": 5774
+    },
+    {
+      "gt_object_id": "P034",
+      "frame_index": 5786
+    }
+  ]
+}
