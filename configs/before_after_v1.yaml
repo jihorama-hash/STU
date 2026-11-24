@@ -2,11 +2,13 @@ schema: stu_before_after_pipeline_v1
 version: 2
 changelog:
   - hash: "61d5 (축약값만 남음, 원문 미보존)"
-    changes: Initial before/after pipeline configuration.
+    changes: Initial before/after configuration.
   - hash: b36a375788179a7b5e78ca2b7edff2db7e5a9db464d096fe8d1aa738dd44abd8
-    changes: Added R5 rider filtering and before/after regression expectations.
+    changes: Regression v3 configuration with R5 disabled; recorded before/after regression expectations.
   - hash: "a5cd (축약값만 남음, 원문 미보존)"
-    changes: Use period-specific manual pedestrian exposure only; set v6 heatmap rendering parameters.
+    changes: Added R5 rider filtering.
+  - hash: de2162130f9af50ddc445ccf77f9e27206e4700438a964df9f66453013a11565
+    changes: Use period-specific manual exposure only; set v6 heatmap rendering parameters.
 weights:
   path: outputs/task009/train_20261112/site_finetune_r01_v1/weights/best.pt
   sha256: 10773da96cfcd6c87cf4fe61ca324ec866fd7ca2a56e56a8e2f02f8ca5369c91
