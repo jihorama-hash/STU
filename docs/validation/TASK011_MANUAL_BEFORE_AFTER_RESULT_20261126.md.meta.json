@@ -2,7 +2,7 @@
   "generated_at_utc": "2026-11-26T04:42:27.737637+00:00",
   "code_commit": "63d3013f1fe6bd3c804f02d6a5ddd18401717743",
   "artifact": "TASK011_MANUAL_BEFORE_AFTER_RESULT_20261126.md",
-  "artifact_sha256": "cc9028f4c5732963213fc5511d3a0f6b63e265e29fe2741b31850b4ab1693a4f",
+  "artifact_sha256": "ab420be81698b2ea76512a1b7e422a30131dd8b3e28ed79ca9e43ee5ddaa1390",
   "inputs": [
     {
       "filename": "개선전후_차량교통량_집계표.xlsx",
@@ -18,13 +18,13 @@
     },
     {
       "filename": "summary_one_page.md",
-      "sha256": "5d481051d105f793ed1814932037bcf88feb17a1e12f1547abfe8a341ecc2180",
+      "sha256": "37799bdb7aa67f9f8b276d913557730df9bfc27aada85a0e36031dae7afed3ba",
       "role": "검토된 보고서용 요약",
       "hash_basis": "문서화 체크포인트에서 파일 해시 대조"
     },
     {
       "filename": "report.md",
-      "sha256": "e43953222e029560c4387b70fd11ddc0c4a969c2a3a9aee3c30af580a497cbf5",
+      "sha256": "8c91c643ee63578fbe3452baf1fc918954e07f807cf163761ff2cdc68463d304",
       "role": "영상별 검산·수동 집계 상세 초안",
       "hash_basis": "문서화 체크포인트에서 파일 해시 대조"
     }
@@ -42,5 +42,23 @@
   ],
   "review_status": "사용자 검토 완료 요약을 바탕으로 작성; 새 문서 검토 대기",
   "verification": "요약·상세 초안 해시 확인, 차량 표시값 대조, 보행 수치·구역 구분 유지; 수치 재계산 없음",
-  "privacy": "공개용 문서 및 메타데이터에 PC 절대경로·원본 엑셀 내용 전체·원본 파일을 포함하지 않음"
+  "privacy": "공개용 문서 및 메타데이터에 PC 절대경로·원본 엑셀 내용 전체·원본 파일을 포함하지 않음",
+  "metadata_updated_at_utc": "2026-11-26T04:57:27.674014+00:00",
+  "reporting_decision": {
+    "decided_on": "2026-11-26",
+    "authority": "사용자 명시 결정",
+    "metric_name": "두 횡단보도 합산 무단횡단율",
+    "scope": "개선 후 오후 남서·동북 두 횡단보도",
+    "reported_value": "11/71명 = 15.5%",
+    "excluded": "별도 동측 횡단보도X 35명은 분자·분모에서 모두 제외",
+    "calculation_change": "없음; 기존 수치 유지, 명칭·보고 범위 명시"
+  },
+  "metadata_revision_history": [
+    {
+      "updated_at_utc": "2026-11-26T04:57:27.674014+00:00",
+      "previous_artifact_sha256": "cc9028f4c5732963213fc5511d3a0f6b63e265e29fe2741b31850b4ab1693a4f",
+      "current_artifact_sha256": "ab420be81698b2ea76512a1b7e422a30131dd8b3e28ed79ca9e43ee5ddaa1390",
+      "reason": "사용자 결정에 따라 두 횡단보도 합산 무단횡단율로 명칭·보고 범위를 통일; 기존 수치 유지"
+    }
+  ]
 }
