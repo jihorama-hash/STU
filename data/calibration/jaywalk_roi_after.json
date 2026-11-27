@@ -1,0 +1,986 @@
+{
+  "schema": "stu_jaywalk_roi_v1",
+  "created_at": "2026-11-26T05:34:43.024122+00:00",
+  "status": "user_reviewed_boundary_automatic_candidate_input_only",
+  "analysis_ready": true,
+  "coordinate_system": "source pixel of each clip midpoint frame (3840x2160)",
+  "scale_m_per_px": {
+    "value": 0.0156,
+    "status": "provisional_unverified_after",
+    "scale_verified": false,
+    "basis": "before_provisional_scale_reused_as_unverified_after_assumption"
+  },
+  "buffer_m": {
+    "primary": 2.0,
+    "status": "draft_from_unverified_scale",
+    "provisional_extension_px_each_side": 128.2051282051282
+  },
+  "crosswalk_point_order": "P1->P2 along one curb edge; P4->P3 along opposite curb edge; extend both ends",
+  "user_decision": {
+    "date": "2026-11-26",
+    "A1_plus_A2": "SW_one_facility",
+    "B": "EN",
+    "east_approach": "no_crosswalk_no_pet_roi"
+  },
+  "rules": {
+    "crosswalk_share_threshold": 0.5,
+    "share_basis": "path length on roadway mask",
+    "point": "box center"
+  },
+  "comparison": {
+    "unit": "intersection_total",
+    "facility_rows": "breakdown_only",
+    "pair_facilities_between_periods": false,
+    "metrics": [
+      "interaction_count",
+      "pet_distribution",
+      "conflicts_per_100_pedestrians",
+      "conflicts_per_minute"
+    ],
+    "conflict_threshold_seconds": 1.5,
+    "confidence_interval": "poisson_exact_95",
+    "rate_ratio": "poisson_exact_95"
+  },
+  "manual_pedestrian_exposure": {
+    "SW": 66,
+    "EN": 5
+  },
+  "total_pedestrian_exposure": 71,
+  "frame_alignment_status": "fixed_clip_midframe_roi_same_as_before",
+  "clips": {
+    "DJI_0602": {
+      "image_name": "DJI_0602_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0602_mid_source.png",
+        "timestamp_s": 145.41193333333334,
+        "frame_index": 4358,
+        "sha256": "a53598cbf565804bc0b4ebb5bcad2fd79422615ce1ae5d0af111fae13311aa4c"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1160.0,
+              430.0
+            ],
+            [
+              1530.0,
+              430.0
+            ],
+            [
+              1540.0,
+              1605.0
+            ],
+            [
+              1170.0,
+              1605.0
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1031.7948717948718,
+                430.0
+              ],
+              [
+                1658.2051282051282,
+                430.0
+              ],
+              [
+                1668.2051282051282,
+                1605.0
+              ],
+              [
+                1041.7948717948718,
+                1605.0
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2785.0,
+              390.0
+            ],
+            [
+              3035.0,
+              390.0
+            ],
+            [
+              3035.0,
+              1190.0
+            ],
+            [
+              2780.0,
+              1190.0
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2656.7948717948716,
+                390.0
+              ],
+              [
+                3163.2051282051284,
+                390.0
+              ],
+              [
+                3163.2051282051284,
+                1190.0
+              ],
+              [
+                2651.7948717948716,
+                1190.0
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 99.2,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0602_calibration_draft.json"
+      }
+    },
+    "DJI_0603": {
+      "image_name": "DJI_0603_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0603_mid_source.png",
+        "timestamp_s": 145.47866666666667,
+        "frame_index": 4360,
+        "sha256": "d153ee782c5233d29b1ced4f66b0d4b42856eecf0102f9a29a25fc2f58b52cd3"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1195.0999755859375,
+              438.5
+            ],
+            [
+              1559.199951171875,
+              437.6000061035156
+            ],
+            [
+              1570.199951171875,
+              1595.9000244140625
+            ],
+            [
+              1206.9000244140625,
+              1596.300048828125
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1066.8952390426316,
+                438.8169005441532
+              ],
+              [
+                1687.404687715181,
+                437.2831055593624
+              ],
+              [
+                1698.405001659761,
+                1595.7588596451649
+              ],
+              [
+                1078.6949739261765,
+                1596.4412135970226
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2796.0,
+              395.1000061035156
+            ],
+            [
+              3042.7470703125,
+              394.4846496582031
+            ],
+            [
+              3041.445556640625,
+              1184.9136962890625
+            ],
+            [
+              2790.10009765625,
+              1185.300048828125
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2667.7952704734253,
+                395.4197327228988
+              ],
+              [
+                3170.9517998390747,
+                394.16492303881995
+              ],
+              [
+                3169.6505333850087,
+                1184.716627607234
+              ],
+              [
+                2661.8951209118663,
+                1185.4971175099536
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 88.3,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0603_calibration_draft.json"
+      }
+    },
+    "DJI_0604": {
+      "image_name": "DJI_0604_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0604_mid_source.png",
+        "timestamp_s": 145.4453,
+        "frame_index": 4359,
+        "sha256": "2f33ec2f560ab640c8728825473fe91cee0a68f043e7916316852623b2917fef"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1162.4000244140625,
+              502.6000061035156
+            ],
+            [
+              1528.4000244140625,
+              494.5
+            ],
+            [
+              1555.5999755859375,
+              1662.199951171875
+            ],
+            [
+              1188.4000244140625,
+              1667.699951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1034.2262813745424,
+                505.4366402590636
+              ],
+              [
+                1656.5737674535826,
+                491.663365844452
+              ],
+              [
+                1683.790724996326,
+                1660.2798825021841
+              ],
+              [
+                1060.209275003674,
+                1669.6200198415659
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2781.39990234375,
+              426.79998779296875
+            ],
+            [
+              3033.430419921875,
+              421.1104736328125
+            ],
+            [
+              3048.201171875,
+              1222.5203857421875
+            ],
+            [
+              2790.699951171875,
+              1227.0
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2653.2274294290105,
+                429.6934433419167
+              ],
+              [
+                3161.6028928366145,
+                418.21701808386456
+              ],
+              [
+                3176.3869046465684,
+                1220.290405493536
+              ],
+              [
+                2662.5142184003066,
+                1229.2299802486516
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 69.0,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0604_calibration_draft.json"
+      }
+    },
+    "DJI_0605": {
+      "image_name": "DJI_0605_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0605_mid_source.png",
+        "timestamp_s": 109.5094,
+        "frame_index": 3282,
+        "sha256": "e8435943755bc892f245eacc327b42262bc87d5467ee950a1e255f2f78d93c48"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1122.300048828125,
+              489.0
+            ],
+            [
+              1490.0,
+              479.70001220703125
+            ],
+            [
+              1532.0,
+              1646.5
+            ],
+            [
+              1166.0,
+              1654.800048828125
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                994.13590748892,
+                492.2415695083783
+              ],
+              [
+                1618.164141339205,
+                476.45844269865296
+              ],
+              [
+                1660.1721742873815,
+                1643.5933461612235
+              ],
+              [
+                1037.8278257126185,
+                1657.7067026669015
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2740.5,
+              408.29998779296875
+            ],
+            [
+              2990.61083984375,
+              401.9933776855469
+            ],
+            [
+              3007.638427734375,
+              1200.7509765625
+            ],
+            [
+              2753.300048828125,
+              1206.699951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2612.3356093819257,
+                411.5316863542485
+              ],
+              [
+                3118.7752304618243,
+                398.7616791242671
+              ],
+              [
+                3135.808500317291,
+                1197.7530786016948
+              ],
+              [
+                2625.129976245209,
+                1209.6978491326802
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 72.2,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0605_calibration_draft.json"
+      }
+    },
+    "DJI_0607": {
+      "image_name": "DJI_0607_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0607_mid_source.png",
+        "timestamp_s": 145.41193333333334,
+        "frame_index": 4358,
+        "sha256": "8815fa9e7878c6d17528003e7f056340b5b59a9a743b0d75f941604826d94223"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1237.0999755859375,
+              315.20001220703125
+            ],
+            [
+              1608.800048828125,
+              312.5
+            ],
+            [
+              1622.199951171875,
+              1493.300048828125
+            ],
+            [
+              1249.4000244140625,
+              1496.699951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1108.8982296204663,
+                316.1312637832018
+              ],
+              [
+                1737.0017947935962,
+                311.56874842382945
+              ],
+              [
+                1750.399748120717,
+                1492.130878024082
+              ],
+              [
+                1121.2002274652205,
+                1497.869121975918
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2866.300048828125,
+              263.29998779296875
+            ],
+            [
+              3116.248291015625,
+              261.4536437988281
+            ],
+            [
+              3121.689697265625,
+              1062.736083984375
+            ],
+            [
+              2866.199951171875,
+              1064.9000244140625
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2738.0984183240766,
+                264.24700109639747
+              ],
+              [
+                3244.4499215196734,
+                260.5066304953994
+              ],
+              [
+                3249.890227187832,
+                1061.6502544587383
+              ],
+              [
+                2737.999421249668,
+                1065.9858539396992
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 102.8,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0607_calibration_draft.json"
+      }
+    },
+    "DJI_0608": {
+      "image_name": "DJI_0608_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0608_mid_source.png",
+        "timestamp_s": 145.4453,
+        "frame_index": 4359,
+        "sha256": "a0fa17e5351227532ae5b267ba84cc151ffa52f9b77c8faacd1df7205eab46b6"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1246.800048828125,
+              340.8999938964844
+            ],
+            [
+              1610.0999755859375,
+              346.70001220703125
+            ],
+            [
+              1598.9000244140625,
+              1498.699951171875
+            ],
+            [
+              1235.800048828125,
+              1493.199951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1118.611255674259,
+                338.853482755856
+              ],
+              [
+                1738.2887687398036,
+                348.7465233476596
+              ],
+              [
+                1727.090447328464,
+                1500.6416955217376
+              ],
+              [
+                1107.6096259137234,
+                1491.2582068220124
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2842.0,
+              327.0
+            ],
+            [
+              3087.00537109375,
+              330.84625244140625
+            ],
+            [
+              3072.3056640625,
+              1114.563720703125
+            ],
+            [
+              2822.39990234375,
+              1110.699951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2713.810666790027,
+                324.98760111413054
+              ],
+              [
+                3215.194704303723,
+                332.8586513272757
+              ],
+              [
+                3200.4954719616712,
+                1116.5456512939652
+              ],
+              [
+                2694.2100944445788,
+                1108.7180205810348
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 77.6,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0608_calibration_draft.json"
+      }
+    },
+    "DJI_0609": {
+      "image_name": "DJI_0609_mid_source.png",
+      "image_size": [
+        3840,
+        2160
+      ],
+      "source_frame": {
+        "path": "outputs/task011/checkpoint3_20261125/DJI_0609_mid_source.png",
+        "timestamp_s": 74.64123333333333,
+        "frame_index": 2237,
+        "sha256": "de042e958b047925f676a878795c13de9dcf442b0f3eded64d1ead1868b1b33c"
+      },
+      "original_frame_matches_stored_png": true,
+      "polygons": {
+        "crosswalk_southwest": {
+          "type": "crosswalk",
+          "name": "SW 횡단보도",
+          "crosswalk_id": "SW",
+          "points": [
+            [
+              1232.5999755859375,
+              333.5
+            ],
+            [
+              1592.5999755859375,
+              333.70001220703125
+            ],
+            [
+              1598.5,
+              1474.9000244140625
+            ],
+            [
+              1237.9000244140625,
+              1475.699951171875
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                1104.3948671679618,
+                333.4287705925351
+              ],
+              [
+                1720.8050840039132,
+                333.77124161449615
+              ],
+              [
+                1726.7048127606995,
+                1474.6156248933999
+              ],
+              [
+                1109.695211653363,
+                1475.9843506925376
+              ]
+            ]
+          },
+          "source_labels": [
+            "A1",
+            "A2"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale"
+        },
+        "crosswalk_northeast": {
+          "type": "crosswalk",
+          "name": "EN 횡단보도",
+          "crosswalk_id": "EN",
+          "points": [
+            [
+              2808.800048828125,
+              295.79998779296875
+            ],
+            [
+              3050.150390625,
+              295.953857421875
+            ],
+            [
+              3049.189208984375,
+              1069.4908447265625
+            ],
+            [
+              2802.800048828125,
+              1069.800048828125
+            ]
+          ],
+          "buffered": {
+            "2.0": [
+              [
+                2680.594946677647,
+                295.71825237322616
+              ],
+              [
+                3178.355492775478,
+                296.0355928416176
+              ],
+              [
+                3177.3942362358157,
+                1069.3299548552632
+              ],
+              [
+                2674.5950215766843,
+                1069.9609386994243
+              ]
+            ]
+          },
+          "source_labels": [
+            "B"
+          ],
+          "facility_mapping_status": "user_confirmed_20261126",
+          "review_status": "draft_boundary_and_buffer_require_review",
+          "scale_verified": false,
+          "buffer_status": "provisional_unverified_scale",
+          "boundary_revision": {
+            "reference_clip": "DJI_0602",
+            "reference_right_x_px": 3035.0,
+            "transfer": "existing_EN_quad_reference_to_clip_midframe_homography",
+            "decided_by": "user_20261126"
+          }
+        }
+      },
+      "roi_application": "fixed_at_clip_midframe_no_framewise_registration",
+      "motion_limitation": {
+        "max_sampled_displacement_px": 52.4,
+        "samples": [
+          "start",
+          "end"
+        ],
+        "full_frame_maximum_measured": false,
+        "source": "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0609_calibration_draft.json"
+      }
+    }
+  },
+  "review_status": "automatic_candidates_only_not_confirmed_pet",
+  "updated_at_utc": "2026-11-26T05:49:56.577288+00:00",
+  "usage_limit": "unverified scale; fixed ROI motion error; automatic candidates require human event review"
+}

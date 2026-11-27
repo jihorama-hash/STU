@@ -143,6 +143,13 @@ def read_tracks(path: Path) -> list[dict[str, str]]:
         return list(reader)
 
 
+def resolve_track_attempt(run_root: Path, clip: str, attempt_map: dict) -> Path:
+    attempt = (ROOT / attempt_map[clip]).resolve() if clip in attempt_map else (run_root / clip / "attempt_001").resolve()
+    if not attempt.is_relative_to(run_root.resolve()):
+        raise ValueError(f"Attempt is outside the declared track root: {attempt}")
+    return attempt
+
+
 def run() -> dict[str, object]:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--config", default="configs/before_after_v1.yaml")
@@ -151,6 +158,7 @@ def run() -> dict[str, object]:
     parser.add_argument("--mask-root")
     parser.add_argument("--background-root")
     parser.add_argument("--run-root", default="outputs/task009/final_pipeline/before8_tracks_20261112")
+    parser.add_argument("--attempt-map", help="JSON clip-to-attempt paths for validated resumed runs")
     parser.add_argument("--gate-json", default=None)
     parser.add_argument("--ped-gate-json", default=None,
                         help="Existing pedestrian 3-line file; schema uses clips.*.lines like vehicle gate JSON")
@@ -178,6 +186,8 @@ def run() -> dict[str, object]:
     PEDESTRIAN_CLASSES = set(filter_config["classes"]["pedestrian"])
     VEHICLE_CLASSES = set(filter_config["classes"]["vehicle"])
     run_root = (ROOT / args.run_root).resolve()
+    attempt_map_path = (ROOT / args.attempt_map).resolve() if args.attempt_map else None
+    attempt_map = json.loads(attempt_map_path.read_text()) if attempt_map_path else {}
     gate_path = (ROOT / (args.gate_json or period_config["vehicle_gates"])).resolve()
     ped_gate_path = (ROOT / (args.ped_gate_json or period_config["pedestrian_gates"])).resolve()
     mask_root = (ROOT / (args.mask_root or period_config["mask_root"])).resolve()
@@ -196,6 +206,8 @@ def run() -> dict[str, object]:
     ped_gates = json.loads(ped_gate_path.read_text(encoding="utf-8"))["clips"] if ped_gate_path else None
     output.mkdir(parents=True, exist_ok=True)
     input_hashes: dict[str, str] = {str(gate_path.relative_to(ROOT)): sha256(gate_path)}
+    if attempt_map_path:
+        input_hashes[str(attempt_map_path.relative_to(ROOT))] = sha256(attempt_map_path)
     if ped_gate_path:
         input_hashes[str(ped_gate_path.relative_to(ROOT))] = sha256(ped_gate_path)
         ped_gate_payload = json.loads(ped_gate_path.read_text(encoding="utf-8"))
@@ -214,7 +226,7 @@ def run() -> dict[str, object]:
     kept_tracks_by_clip: dict[str, dict[tuple[str, str], list[dict[str, str]]]] = {}
 
     for clip in CLIPS:
-        attempt = run_root / clip / "attempt_001"
+        attempt = resolve_track_attempt(run_root, clip, attempt_map)
         tracks_path = attempt / "tracks.csv"
         meta_path = attempt / "meta.json"
         if not (tracks_path.is_file() and meta_path.is_file() and (attempt / ".complete").is_file()):

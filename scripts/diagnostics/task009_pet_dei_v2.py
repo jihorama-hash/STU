@@ -22,12 +22,10 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts/before_after"))
 from calibration_io import normalize_polygon
+from pet_scope import DEFAULT_SCOPE, load_pet_scope
 CLIPS = tuple(f"DJI_{number:04d}" for number in range(481, 489))
-CROSSWALKS = {
-    "crosswalk_northwest": "NW",
-    "crosswalk_southwest": "SW",
-    "crosswalk_east": "E",
-}
+_, _DEFAULT_PERIOD_SCOPE = load_pet_scope(DEFAULT_SCOPE, "before")
+CROSSWALKS = dict(_DEFAULT_PERIOD_SCOPE["roi_ids"])
 PED_CLASSES = {"person", "bicycle"}
 VEH_CLASSES = {"car", "bus", "motorcycle"}
 RADII_PX = (32, 64, 96)
@@ -459,11 +457,12 @@ def draw_histogram(path: Path, rows: list[dict[str, object]], title: str) -> Non
         raise OSError(f"Could not write histogram: {path}")
 
 
-def write_heatmaps(events: list[dict[str, object]], output: Path) -> list[str]:
+def write_heatmaps(events: list[dict[str, object]], output: Path,
+                   background_root: Path | None = None) -> list[str]:
     paths = []
     primary_radius = PRIMARY_RADIUS_PX
     for clip in CLIPS:
-        background_path = ROOT / "outputs/task009/roi_preparation_20261111" / f"{clip}_mid_source.png"
+        background_path = (background_root or ROOT / "outputs/task009/roi_preparation_20261111") / f"{clip}_mid_source.png"
         background = cv2.imread(str(background_path))
         if background is None:
             raise FileNotFoundError(background_path)
@@ -498,6 +497,7 @@ def run() -> dict[str, object]:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--period", choices=("before", "after"), default="before")
     parser.add_argument("--config", default="configs/before_after_v1.yaml")
+    parser.add_argument("--roi-config", default=DEFAULT_SCOPE)
     parser.add_argument("--tracks-root", default=str(TRACKS_DEFAULT.relative_to(ROOT)))
     parser.add_argument("--roi-json", default=None)
     parser.add_argument("--mask-root", default=None)
@@ -507,6 +507,9 @@ def run() -> dict[str, object]:
     args = parser.parse_args()
     config_path = (ROOT / args.config).resolve()
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
+    scope_config, period_scope = load_pet_scope(args.roi_config, args.period)
+    global CROSSWALKS
+    CROSSWALKS = dict(period_scope["roi_ids"])
     pet_config = config["pet"]
     global RADII_PX, PRIMARY_RADIUS_PX, MAX_PET_S, NEAR_PET_S, MIN_ACUTE_ANGLE_DEG, DEDUPE_WINDOW_S, DEDUPE_DISTANCE_PX, PED_CLASSES, VEH_CLASSES, FRAME_STEP, FPS, TIME_RESOLUTION_S
     RADII_PX = tuple(int(v) for v in pet_config["radii_px"])
@@ -536,6 +539,8 @@ def run() -> dict[str, object]:
     roi_data = json.loads(roi_path.read_text(encoding="utf-8"))
     if roi_data.get("schema") != "stu_jaywalk_roi_v1":
         raise ValueError(f"Unsupported ROI schema: {roi_data.get('schema')}")
+    if args.period == "after" and roi_data.get("analysis_ready") is False:
+        raise ValueError("After ROI is a review draft; scale/boundary/frame alignment require review")
     for clip_data in roi_data["clips"].values():
         for polygon_data in clip_data["polygons"].values():
             if "buffered" in polygon_data and "2.0" in polygon_data["buffered"]:
@@ -604,7 +609,7 @@ def run() -> dict[str, object]:
     comparison_rows = build_comparison(v1_summary, v2_summary) if args.period == "before" else []
     if comparison_rows:
         write_csv(output / "v1_v2_comparison_by_crosswalk.csv", comparison_rows, list(comparison_rows[0]))
-    heatmaps = write_heatmaps(events, output)
+    heatmaps = write_heatmaps(events, output, background_root)
     report = (build_report(events, v1_summary, v2_summary, comparison_rows, raw_intersection_counts)
               if args.period == "before" else build_after_report(events, v2_summary, raw_intersection_counts))
     (output / "report.md").write_text(report, encoding="utf-8")
@@ -622,6 +627,8 @@ def run() -> dict[str, object]:
         "script": str(script_path.relative_to(ROOT)),
         "script_sha256": sha256(script_path),
         "pipeline_config": {"path": str(config_path.relative_to(ROOT)), "sha256": sha256(config_path)},
+        "pet_scope_config": {"path": args.roi_config, "sha256": sha256(ROOT / args.roi_config)},
+        "comparison_scope": scope_config["comparison"],
         "period": args.period,
         "input_track_root": str(tracks_root.relative_to(ROOT)),
         "v1_result_root": str(v1_root.relative_to(ROOT)),
@@ -661,7 +668,7 @@ def run() -> dict[str, object]:
 def build_comparison(v1_summary: dict[str, dict[str, str]], v2_summary: list[dict[str, object]]) -> list[dict[str, object]]:
     v2_by_key = {(str(row["crosswalk"]), int(row["radius_px"])): row for row in v2_summary}
     rows = []
-    for crosswalk in ("NW", "SW", "E", "ALL"):
+    for crosswalk in (*CROSSWALKS.values(), "ALL"):
         old = v1_summary[crosswalk]
         row: dict[str, object] = {
             "crosswalk": crosswalk,

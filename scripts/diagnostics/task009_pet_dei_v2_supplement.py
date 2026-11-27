@@ -7,6 +7,7 @@ import argparse
 import hashlib
 import json
 import math
+import sys
 from pathlib import Path
 
 from scipy.stats import chi2
@@ -14,6 +15,8 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts/before_after"))
+from pet_scope import DEFAULT_SCOPE, load_pet_scope
 OUTPUT = ROOT / "outputs/task009/final_pipeline/pet_dei_20261113_v2"
 EVENTS = OUTPUT / "pet_interactions_v2.csv"
 EXCLUDED = OUTPUT / "bicycle_motorcycle_duplicates_excluded.csv"
@@ -100,10 +103,13 @@ def main() -> None:
     parser.add_argument("--period", choices=("before", "after"), default="before")
     parser.add_argument("--output-root", default="outputs/task009/final_pipeline/pet_dei_20261113_v2")
     parser.add_argument("--config", default="configs/before_after_v1.yaml")
+    parser.add_argument("--roi-config", default=DEFAULT_SCOPE)
     args = parser.parse_args()
     config_path = (ROOT / args.config).resolve()
     config = yaml.safe_load(config_path.read_text(encoding="utf-8"))
-    exposure_cfg=config["periods"][args.period].get("manual_pedestrian_exposure")
+    scope_config, period_scope = load_pet_scope(args.roi_config, args.period)
+    crosswalks = tuple(period_scope["roi_ids"].values())
+    exposure_cfg=period_scope.get("manual_pedestrian_exposure")
     PEDESTRIAN_EXPOSURE = ({str(k): int(v) for k, v in exposure_cfg.items()}
                            if exposure_cfg is not None else {})
     RADIUS_VALUES = tuple(int(v) for v in config["pet"]["radii_px"])
@@ -120,7 +126,7 @@ def main() -> None:
     excluded_ids = {row["event_id"] for row in excluded}
     rate_rows: list[dict[str, object]] = []
     for radius in RADIUS_VALUES:
-        for crosswalk in ("NW", "SW", "E", "ALL"):
+        for crosswalk in (*crosswalks, "ALL"):
             exposure_missing = exposure_cfg is None or crosswalk != "ALL" and crosswalk not in PEDESTRIAN_EXPOSURE
             exposure = (sum(PEDESTRIAN_EXPOSURE.values()) if crosswalk == "ALL"
                         else PEDESTRIAN_EXPOSURE.get(crosswalk))
@@ -151,13 +157,13 @@ def main() -> None:
         report = report.split(section_start, 1)[0]
     exposure_text=("- 수동 분모 미입력. 개선 후 수동 집계가 등록될 때까지 상충률은 `INSUFFICIENT_SAMPLE`이다."
                    if args.period == "after" and not exposure_cfg
-                   else "- NW/SW/E 분모는 각각 92/48/172명, 전체는 312명이다.")
+                   else f"- 시기별 횡단보도 분모: {PEDESTRIAN_EXPOSURE}; 교차로 전체는 {sum(PEDESTRIAN_EXPOSURE.values())}명이다. 시설별 값은 내역이며 전후 비교 단위는 교차로 전체다.")
     section = [
         section_start.rstrip("\n"),
         "",
         "bicycle–motorcycle 쌍에서 경로 교차 시각 차, 상충원 진입 시각 차, 이탈 시각 차가 모두 각각 0.2초 미만이면 같은 객체의 중복 검출로 판정해 상충률 분자에서 제외했다. 제외 이벤트는 별도 CSV에 남겼다. 중복 제외는 상충률 계산에 적용했으며, 기존 PET 분포·히트맵과 원본 이벤트 CSV는 추적 가능한 원자료로 보존했다.",
         "",
-        f"- 전체 반경에서 제외 판정된 이벤트는 {len(excluded)}건이다. 64px에서 지정한 PETV2000052/0056/0061/0064는 모두 조건을 만족한다.",
+        f"- 전체 반경에서 제외 판정된 이벤트는 {len(excluded)}건이다.",
         "- 노출 대비 상충률 = 중복 제외 후 PET<1.5초 건수 / 수동 횡단 보행자 수 × 100. 포아송 정확(Poisson exact) 95% 구간은 해당 건수의 Garwood 구간을 같은 노출량으로 나누어 계산했다.",
         exposure_text + " 아래 수치는 32/64/96px 모두 포함한다.",
         "",
@@ -197,6 +203,9 @@ def main() -> None:
     }
     metadata["pipeline_config"] = {"path": str(config_path.relative_to(ROOT)),
                                    "sha256": sha256(config_path)}
+    metadata["pet_scope_config"] = {"path": args.roi_config,
+                                     "sha256": sha256(ROOT / args.roi_config)}
+    metadata["comparison_scope"] = scope_config["comparison"]
     metadata["files"][EXCLUDED.relative_to(OUTPUT).as_posix()] = sha256(EXCLUDED)
     metadata["files"][RATES.relative_to(OUTPUT).as_posix()] = sha256(RATES)
     metadata["files"][REPORT.relative_to(OUTPUT).as_posix()] = sha256(REPORT)

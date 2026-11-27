@@ -106,9 +106,38 @@ raw detections
 
 ## 현재 상태
 
+사람 검토 확인 PET의 문서화본: [TASK011_REVIEWED_PET_RESULT_20261127.md](docs/validation/TASK011_REVIEWED_PET_RESULT_20261127.md). 원본 보고서와 수치를 대조했으며 재계산하지 않았다. 869f3e8 이후 변경 분류·diff 검사 체크포인트이며 스테이징·커밋·push는 하지 않았다.
+
+2026-11-27 사람 검토 반영: 개선 전 PET<1.5초 11건 모두 true_event로 기록했다. 개선 후 확인 1건과 비교한 상충률은 전 3.526(정확 95% CI 1.760–6.308), 후 1.408(0.036–7.847)건/100명이며 후/전 율비는 0.399(정확 95% CI 0.009–2.749)다. PET는 사람 검토 확인 사건으로 보고 자동 후보는 참고값으로 유지한다. PET 값 재측정·미검출 검증은 하지 않았다. 결과는 `outputs/task011/reviewed_pet_20261127_01/`에 별도 보존했다.
+
+2026-11-27 체크포인트: 사용자 확정으로 개선 후 PET<1.5초 후보 9건의 검토표 judgment·notes에 true_event 1건(PETV2000028), false_positive 8건을 기록했다. bus 5개 중 4개는 줄무늬 오검출, #4370은 실제 버스다. 기존 자동 후보 통계·PET 결과는 갱신하지 않았다. 개선 전 R5 on·64px 후보 11건은 `outputs/task011/pet_video_review_before_20261127_01/`에 사건당 5장(55장)·사건별 모음 11장·공란 검토표로 준비했다. CPU 디코딩만 사용했고 GPU·커밋·push는 하지 않았다.
+
 2026-11-13 기준, R01 GT v1과 TASK-006/007 기준선을 보존한 채 TASK-008 GT v2 재검토 파일을 검증하고 canonical snapshot 및 SHA-256을 생성했다. v2는 964 observations, 6 skips, 110 ignore, 평가 분모 854이며 단일 검토자이므로 `draft`다. 기존 TASK-007 detections와 TASK-006 `_02` tracker 결과를 GPU 재실행 없이 재채점했고 v1 회귀 검사를 통과했다. TASK-008은 완료했다. 30-anchor 일관성 점검은 2026-11-09 사용자 결정으로 보류했으며, GT v2의 검토자 내 일관성은 미측정이다.
 
 TASK-009 개선 전 분석은 8클립 기준으로 산출했다. 회귀 기준은 유지 트랙 1,925개, 차량 진입 113회·진출 173회, 자동 보행량 321회, PET v2 64 px 상호작용 39건·PET<1.5초 11건이다. 차량량은 원인 미확정에 따라 진입~진출 범위로 보고한다. TASK-011 개선 후 분석 파이프라인·설정·비교 도구 준비는 완료했고, 개선 후 영상·SRT·ROI·기준선·차도 마스크 입력을 기다린다. 생성 이미지와 분석 결과는 `outputs/`에 보존하며 Git에 포함하지 않는다.
+
+2026-11-26 TASK-011 체크포인트: 개선 후 MP4·SRT 각 7개 및 기존 best.pt의 SHA-256을 검증하고,
+동결된 `configs/before_after_v1.yaml`로 7클립 검출·추적 순차 실행을 시작했다.
+클립별 완료 검증 후 재사용하며, 상태는 `outputs/task011/after_pet_20261126_01/` 및
+`outputs/task011/runs/after/raw_tracks/`에 기록한다. PET는 A1/A2/B의 경계·ID 대응,
+미터 축척·2.0m 확장영역, 프레임별 정합이 미확정이므로 산출 보류다. 상세는
+`docs/worklog/2026-11-26.md`를 따른다. GPU 실행 시작은 완료를 의미하지 않는다.
+
+같은 날 사용자 결정으로 개선 후 ROI 시설 대응은 SW=A1+A2, EN=B로 확정했고 E ROI는 제외했다.
+PET 비교는 개선 전 3시설·개선 후 2시설의 교차로 전체 합계(수동 분모 312/71명)로 한다.
+`data/calibration/jaywalk_roi_after.json`과 7클립 원본 프레임 검토 이미지를 준비했으며,
+축척·2.0m 확장은 미검증 가정값, 프레임별 정합은 검토 대기이므로 PET는 실행하지 않았다.
+
+후속 ROI 검토에서 EN 오른쪽 경계를 수정하고, 개선 전과 같은 클립별 중간 프레임 고정 ROI를
+자동 후보 산출에 사용하도록 승인받았다. 기존 추적이 7클립 모두 정상 완료·해시 검증된 뒤
+`scripts/diagnostics/task011_run_after_pet_candidates.py`가 CPU PET 후보 분석을 이어간다.
+새 결과 경로는 `outputs/task011/pet_candidates_20261126_01/`이며, 완료 전에는 후보 수를 보고하지 않는다.
+14:57 KST 추적 관리 프로세스 종료(exit 143)가 확인되어 DJI_0602 1클립 완료 상태에서
+PET 전에 중단했다. `STOPPED.json`에 `pet_started=false`가 기록됐으며 추적은 재시작하지 않았다.
+15:10 KST 사용자 재시작 지시에 따라 WSL tmux 세션 `task011_after`에서 재개했다.
+DJI_0602는 재사용하고 DJI_0603은 `attempt_002`로 실행한다. 기존 미완료 attempt는 보존했다.
+로그와 후속 PET 후보 결과는 `outputs/task011/resume_tmux_20261126_01/`에 기록하며,
+7클립 검증을 통과한 뒤 CPU PET 후보를 이어서 실행한다. 이는 재시작 기록이며 완료 보고가 아니다.
 
 | 기능 | 상태 |
 |---|---|

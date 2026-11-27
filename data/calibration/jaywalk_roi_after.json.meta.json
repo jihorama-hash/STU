@@ -1,0 +1,44 @@
+{
+  "generated_at_utc": "2026-11-26T05:34:43.024122+00:00",
+  "artifact_sha256": "3af6e896d979dddd114201890aee8ce0ed84d2d783f1cc7061b330e85e6c1987",
+  "code_commit": "869f3e87468bb1f0ae7cf45b363a5e01675f3c07",
+  "inputs_sha256": {
+    "configs/pet_scope_v1.yaml": "d43744ce960314b680867110f168786f5257a28351d6e9db0f420febe3af8d01",
+    "configs/before_after_v1.yaml": "14e5129f0473168d29277fe6367c8a9357ffcd2938f0a0917259cc03c455c238",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0602_calibration_draft.json": "991a5fff5c0581c393be1192a021c3a5780c22c9b99bd108af7e3d8247df9bb3",
+    "outputs/task011/checkpoint3_20261125/DJI_0602_mid_source.png": "a53598cbf565804bc0b4ebb5bcad2fd79422615ce1ae5d0af111fae13311aa4c",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0603_calibration_draft.json": "ad0f4343b8dc651ad8e385a764be545a687d7f0b8d87156c488d5ab1b26516b0",
+    "outputs/task011/checkpoint3_20261125/DJI_0603_mid_source.png": "d153ee782c5233d29b1ced4f66b0d4b42856eecf0102f9a29a25fc2f58b52cd3",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0604_calibration_draft.json": "6d50a515bc1a0e8ff2bf622755650417150ed256c39162a472a0a1e98060bea8",
+    "outputs/task011/checkpoint3_20261125/DJI_0604_mid_source.png": "2f33ec2f560ab640c8728825473fe91cee0a68f043e7916316852623b2917fef",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0605_calibration_draft.json": "57c8540b2a458efadfd926830462e594822002d98723e67d3b7026b62e6c7feb",
+    "outputs/task011/checkpoint3_20261125/DJI_0605_mid_source.png": "e8435943755bc892f245eacc327b42262bc87d5467ee950a1e255f2f78d93c48",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0607_calibration_draft.json": "c6aac913dcf331520165058cdd3621bad7f2491a4c1a73b49444521995aa51d7",
+    "outputs/task011/checkpoint3_20261125/DJI_0607_mid_source.png": "8815fa9e7878c6d17528003e7f056340b5b59a9a743b0d75f941604826d94223",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0608_calibration_draft.json": "dfc54ad7ed70a085b19cf2e72041b67a964f26c733e6ac5dd190c8d901faaacb",
+    "outputs/task011/checkpoint3_20261125/DJI_0608_mid_source.png": "a0fa17e5351227532ae5b267ba84cc151ffa52f9b77c8faacd1df7205eab46b6",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0609_calibration_draft.json": "8592275a4becc9d2dd5731dd3d4eaf6b337b0597be41997bf76e33594d2d01c7",
+    "outputs/task011/checkpoint3_20261125/DJI_0609_mid_source.png": "de042e958b047925f676a878795c13de9dcf442b0f3eded64d1ead1868b1b33c"
+  },
+  "config_file": "configs/pet_scope_v1.yaml",
+  "config_sha256": "d43744ce960314b680867110f168786f5257a28351d6e9db0f420febe3af8d01",
+  "script_sha256": "0179ed9179c5f11345b17daaeee8fe41c626a99fd4f7209eb2dbc5e0a2a6da34",
+  "coordinate_system": "source_px_at_midframe",
+  "units": {
+    "points": "pixels",
+    "buffer": "nominal_meters_unverified_conversion"
+  },
+  "review_status": "automatic_candidates_only_not_confirmed_pet",
+  "scale_verified": false,
+  "pet_executed": false,
+  "updated_at_utc": "2026-11-26T05:49:56.577288+00:00",
+  "revisions": [
+    {
+      "previous_sha256": "96be622f32d63a40e4b99719dfac99ca0034242ea6ba55feb4955d7364f9e575",
+      "current_sha256": "3af6e896d979dddd114201890aee8ce0ed84d2d783f1cc7061b330e85e6c1987",
+      "reason": "user-reviewed EN boundary, fixed ROI candidate use approved",
+      "updated_at_utc": "2026-11-26T05:49:56.577288+00:00"
+    }
+  ],
+  "refinement_script_sha256": "b54e083d195e3577bf8aad181d01d2ab91404c18d36561bb965630fbffa89717"
+}

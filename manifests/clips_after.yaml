@@ -1,13 +1,91 @@
-# Fill only after the improvement-after media arrive. Structure matches clips.yaml.
+# TASK-011 After: 2026-11-25 화면 표본 검수 후 등록.
+# 사용 가능 구간은 각 원본 전체이며, 이 판단은 시작·중간·끝 프레임 표본에 한정됨.
+# 미검증 거리 축척과 등록 기준점은 비워 둔다.
 site:
   hover_group: AFTER
   altitude_agl_m: null
+  focal_length_mm: null
+  pixel_pitch_um: null
   scale_m_per_px: null
   scale_verified: false
   registration_ref: null
-clips: []
+
+clips:
+  - clip_id: DJI_0602
+    started_at: "2026-11-24T12:01:20.998692+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 290.823867
+    usable_duration_s: 290.823867
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.066731 # SRT 촬영시각 기준
+    notes: "전체 구간 사용 권고. 시작·중간·끝 화면 표본 검수; 연속 프레임 검수는 아님."
+
+  - clip_id: DJI_0603
+    started_at: "2026-11-24T12:06:11.805263+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 290.990700
+    usable_duration_s: 290.990700
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.066728 # SRT 촬영시각 기준
+    notes: "전체 구간 사용 권고. 시작·중간·끝 화면 표본 검수; 연속 프레임 검수는 아님."
+
+  - clip_id: DJI_0604
+    started_at: "2026-11-24T12:11:02.778282+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 290.957333
+    usable_duration_s: 290.957333
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.066734 # SRT 촬영시각 기준
+    notes: "전체 구간 사용 권고. 시작·중간·끝 화면 표본 검수; 연속 프레임 검수는 아님."
+
+  - clip_id: DJI_0605
+    started_at: "2026-11-24T12:15:53.717901+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 219.085533
+    usable_duration_s: 219.085533
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 215.688889 # SRT 기준 미관측 공백, DJI_0606 파일 미확인
+    notes: "전체 구간 사용 권고. 다음 클립까지 215.689초 미관측 공백. 화면 표본 검수; 연속 프레임 검수는 아님."
+
+  - clip_id: DJI_0607
+    started_at: "2026-11-24T12:23:08.412241+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 290.857233
+    usable_duration_s: 290.857233
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.066722 # SRT 촬영시각 기준
+    notes: "전체 구간 사용 권고. 시작·중간·끝 화면 표본 검수; 연속 프레임 검수는 아님."
+
+  - clip_id: DJI_0608
+    started_at: "2026-11-24T12:27:59.251861+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 290.957333
+    usable_duration_s: 290.957333
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.066738 # SRT 촬영시각 기준
+    notes: "전체 구간 사용 권고. 84.746–86.814초 고도 이상 전·중·후 프레임에서 고정 지점 위치 유지; 고도값만으로 제외하지 않음."
+
+  - clip_id: DJI_0609
+    started_at: "2026-11-24T12:32:50.191571+09:00" # SRT 현지시각을 Asia/Seoul(+09:00)로 표기
+    duration_s: 149.282467
+    usable_duration_s: 149.282467
+    fps: 29.970029970
+    frame_width: 3840
+    frame_height: 2160
+    gap_to_next_s: 0.0
+    notes: "전체 구간 사용 권고. 시작·중간·끝 화면 표본 검수; 연속 프레임 검수는 아님."
+
 observation:
-  total_duration_s: null
-  notes: "Populate clip_id, usable duration, FPS, resolution, start time, removals, and gaps after source audit."
+  total_duration_s: 1822.954
+  notes: >
+    전 구간 사용 권고 기준 보고용 합계(1822.954초). 검수는 클립별 시작·중간·끝
+    프레임 표본에 한정되며 연속 화면 검수는 아니다. SRT 촬영시각 기준 DJI_0605 종료와
+    DJI_0607 시작 사이 215.689초는 미관측 공백으로 분석시간에 포함하지 않는다.
 telemetry:
   source_manifest: raw_telemetry_after.csv

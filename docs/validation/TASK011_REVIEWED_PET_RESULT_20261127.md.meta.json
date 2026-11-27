@@ -1,0 +1,31 @@
+{
+  "generated_at_utc": "2026-11-27T01:29:23.525427+00:00",
+  "schema": "stu_reviewed_pet_documentation_v1",
+  "artifact": "docs/validation/TASK011_REVIEWED_PET_RESULT_20261127.md",
+  "artifact_sha256": "ed452a5631dd653f9f2a83a68599174e2451abf4fd7fa74b4b40e50a070225c0",
+  "code_commit": "869f3e87468bb1f0ae7cf45b363a5e01675f3c07",
+  "git_dirty": true,
+  "source_analysis_code_commit": "869f3e87468bb1f0ae7cf45b363a5e01675f3c07",
+  "source_analysis_git_dirty": true,
+  "inputs_sha256": {
+    "outputs/task011/reviewed_pet_20261127_01/report.md": "1968fde6f26ca7bb00e358a9c23b11f60dfa58bf9cc60a3e81e53493d8e87ea2",
+    "outputs/task011/reviewed_pet_20261127_01/report.md.meta.json": "f47fdc2a3dd21710c658344c26d255f94dae8ab937e967f14a4d9b323701dc50",
+    "outputs/task011/reviewed_pet_20261127_01/reviewed_summary.csv": "d4eebcc78a0949b019fff47d05e823aa06b935274b2e31b4a55123013ba2b489",
+    "outputs/task011/reviewed_pet_20261127_01/reviewed_rate_ratio.csv": "2014d5b37aeccef2090ae72b30ef491f6039563e88c7de012f3da8ca7d0a944a",
+    "outputs/task011/reviewed_pet_20261127_01/reviewed_events.csv": "81a961a79694dc8a6c50caf4694e83066265ffdee3ade127874f277c8d7804a3"
+  },
+  "config_file": "configs/before_after_v1.yaml",
+  "config_sha256": "14e5129f0473168d29277fe6367c8a9357ffcd2938f0a0917259cc03c455c238",
+  "config_use": "원본 메타데이터에서 전사; 문서화 작업에서 설정 변경·통계 재계산 없음",
+  "coordinate_system": "source_px_for_saved_geometry",
+  "units": [
+    "events",
+    "pedestrians",
+    "seconds",
+    "events_per_100_pedestrians",
+    "events_per_minute"
+  ],
+  "review_status": "user_confirmed_events_pet_values_not_remeasured; documentation_pending_user_review",
+  "verification": "보고서 본문·표·수치·한계 원문 일치, 보고서 및 CSV 저장 해시 확인, 수치 재계산 없음",
+  "privacy": "문서·메타데이터에는 저장소 상대경로만 사용"
+}
