@@ -81,17 +81,25 @@ def main():
     parser.add_argument('--output', required=True)
     parser.add_argument('--wait-tracking-pid', type=int, required=True)
     parser.add_argument('--source-audit', default='outputs/task011/after_pet_20261126_01/input_audit.json')
+    parser.add_argument('--config', default='configs/before_after_v1.yaml')
+    parser.add_argument('--scope', default='configs/pet_scope_v1.yaml')
+    parser.add_argument('--roi-json', default='data/calibration/jaywalk_roi_after.json')
+    parser.add_argument('--mask-root')
+    parser.add_argument('--build-review', action='store_true')
     args = parser.parse_args()
     output = ROOT / args.output
     output.mkdir(parents=True, exist_ok=True)
     assert not (output / 'job_inputs.json').exists(), 'Job already launched; refusing overwrite'
-    config_path = ROOT / 'configs/before_after_v1.yaml'
-    scope_path = ROOT / 'configs/pet_scope_v1.yaml'
-    roi_path = ROOT / 'data/calibration/jaywalk_roi_after.json'
+    config_path = ROOT / args.config
+    scope_path = ROOT / args.scope
+    roi_path = ROOT / args.roi_json
     cfg = yaml.safe_load(config_path.read_text())
     before_config = yaml.safe_load((ROOT / 'outputs/task011/checkpoint_configs/before_after_r5_on.yaml').read_text())
     for key in ('weights', 'tracking', 'filters', 'pet'):
-        if cfg[key] != before_config[key]:
+        current, baseline = dict(cfg[key]), dict(before_config[key])
+        if key == 'pet':
+            current.pop('roi_json_by_period', None); baseline.pop('roi_json_by_period', None)
+        if current != baseline:
             raise ValueError(f'Before numerical baseline differs before PET: {key}')
     _, scope = load_pet_scope(scope_path, 'after')
     roi = json.loads(roi_path.read_text())
@@ -100,6 +108,9 @@ def main():
     source_audit = json.loads(audit_path.read_text())
     assert digest(config_path) == source_audit['config_sha256']
     files = {str(path.relative_to(ROOT)): digest(path) for path in (config_path, scope_path, roi_path)}
+    if args.mask_root:
+        for path in (ROOT / args.mask_root).glob('*_roadway_mask.png'):
+            files[str(path.relative_to(ROOT))] = digest(path)
     snapshot = {'created_at_utc': datetime.now(timezone.utc).isoformat(), 'inputs_sha256': files,
                 'source_audit': str(audit_path.relative_to(ROOT)), 'tracking_pid': args.wait_tracking_pid,
                 'review_status': 'automatic_candidates_require_human_review'}
@@ -120,11 +131,11 @@ def main():
             stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
             write_json(output / f'tracking_gate_{stamp}.json', {k: v[0] for k, v in state.items()})
             complete = sum(v[0] == 'complete' for v in state.values())
-            print(f'{stamp} tracking_complete={complete}/7', flush=True)
+            print(f'{stamp} tracking_complete={complete}/{len(clips)}', flush=True)
             if complete == len(clips):
                 break
             if not process_alive(args.wait_tracking_pid):
-                raise RuntimeError('Tracking supervisor ended before all seven clips completed')
+                raise RuntimeError('Tracking supervisor ended before all clips completed')
             time.sleep(30)
         for name, expected in source_audit['inputs_sha256'].items():
             if digest(ROOT / name) != expected:
@@ -145,7 +156,7 @@ def main():
                         'nms_iou': ts['nms_iou'], 'class_profile': 'coco',
                         'lost_seconds': ts['lost_seconds'], 'matching_threshold': ts['matching_threshold'],
                         'device': '0', 'require_cuda': True}
-            if settings != expected or launch['config_sha256'] != files['configs/before_after_v1.yaml']:
+            if settings != expected or launch['config_sha256'] != files[args.config]:
                 raise ValueError(f'Tracking settings mismatch: {cid}')
             video_key = f'{pcfg["video_root"]}/{cid}.MP4'
             hashes = {'weights_sha256': cfg['weights']['sha256'],
@@ -165,7 +176,8 @@ def main():
         backgrounds.mkdir()
         mask_hashes = {}
         for cid, clip_roi in roi['clips'].items():
-            source = ROOT / f'outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/{cid}_roadway_mask_draft.png'
+            source = (ROOT / args.mask_root / f'{cid}_roadway_mask.png' if args.mask_root else
+                      ROOT / f'outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/{cid}_roadway_mask_draft.png')
             dest = masks / f'{cid}_roadway_mask.png'
             shutil.copyfile(source, dest)
             mask_hashes[str(source.relative_to(ROOT))] = digest(source)
@@ -174,13 +186,13 @@ def main():
                    'framewise_registration': False, 'inputs_sha256': mask_hashes})
         context = inputs / 'no_volume_gates.json'
         write_json(context, {'purpose': 'PET filtering only; vehicle/pedestrian volumes not computed',
-                             'clips': {c['clip_id']: {'lines': {}} for c in clips}})
+                             'clips': {}})
         python = str(ROOT / '.venv/bin/python')
         attempt_map = inputs / 'validated_attempt_map.json'
         write_json(attempt_map, {cid: str(item[1].relative_to(ROOT)) for cid, item in state.items()})
         filtered = output / 'filtered'
         run_child([python, 'scripts/diagnostics/task009_filter_and_volume.py', '--period', 'after',
-                   '--run-root', str(raw_root), '--attempt-map', str(attempt_map),
+                   '--config', str(config_path), '--run-root', str(raw_root), '--attempt-map', str(attempt_map),
                    '--mask-root', str(masks), '--background-root', str(backgrounds),
                    '--gate-json', str(context), '--ped-gate-json', str(context), '--output', str(filtered)],
                   output / 'filter.log')
@@ -192,7 +204,17 @@ def main():
         run_child([python, 'scripts/diagnostics/task009_pet_dei_v2_supplement.py', '--period', 'after',
                    '--config', str(config_path), '--roi-config', str(scope_path), '--output-root', str(pet_output)],
                   output / 'supplement.log')
-        build_results(output, cfg, scope, roi, state, filtered, pet_output)
+        build_results(output, cfg, scope, roi, state, filtered, pet_output, args.config, args.scope, args.roi_json)
+        if args.build_review:
+            run_child([python, 'scripts/diagnostics/task011_build_pet_video_review.py',
+                       '--output', str((output / 'video_review').relative_to(ROOT)),
+                       '--config', args.config, '--source', str(output.relative_to(ROOT)),
+                       '--source-audit', args.source_audit], output / 'video_review.log')
+        write_json(output / 'volume_status.json', {
+            'vehicle_volume': 'NOT_OBSERVABLE', 'vehicle_count': None,
+            'reason': 'manual_count_not_available' if args.build_review else 'volume_not_requested',
+            'manual_pedestrian_exposure': scope['manual_pedestrian_exposure'],
+            'excluded_pedestrians': scope.get('excluded_pedestrians', {})})
         write_json(output / 'COMPLETE.json', {'completed_at_utc': datetime.now(timezone.utc).isoformat(),
                                              'status': 'automatic_candidates_require_human_review'})
         print('PET CANDIDATES COMPLETE', flush=True)
@@ -208,11 +230,16 @@ def eligible_events(folder):
     return [r for r in events if r['event_id'] not in excluded]
 
 
-def build_results(output, cfg, scope, roi, state, filtered, pet_output):
+def build_results(output, cfg, scope, roi, state, filtered, pet_output,
+                  config_name='configs/before_after_v1.yaml', scope_name='configs/pet_scope_v1.yaml',
+                  roi_name='data/calibration/jaywalk_roi_after.json'):
     before_root = ROOT / 'outputs/task011/runs/before/v3_r5/r5_on_final'
     original_cfg = yaml.safe_load((ROOT / 'outputs/task011/checkpoint_configs/before_after_r5_on.yaml').read_text())
     for key in ('weights', 'tracking', 'filters', 'pet'):
-        if cfg[key] != original_cfg[key]:
+        current, baseline = dict(cfg[key]), dict(original_cfg[key])
+        if key == 'pet':
+            current.pop('roi_json_by_period', None); baseline.pop('roi_json_by_period', None)
+        if current != baseline:
             raise ValueError(f'Before numerical baseline differs: {key}')
     before = eligible_events(before_root / 'pet_dei')
     primary_before = [r for r in before if int(r['radius_px']) == cfg['pet']['primary_radius_px']]
@@ -269,7 +296,7 @@ def build_results(output, cfg, scope, roi, state, filtered, pet_output):
         rr, lo, hi = exact_rate_ratio(a['pet_lt_1_5s'], a['pedestrian_exposure'], b['pet_lt_1_5s'], b['pedestrian_exposure'])
         ratios.append({'radius_px': radius, 'comparison_unit': 'intersection_total_only',
                        'after_vs_before_conflict_rate_ratio': rr, 'exact_95_lower': lo, 'exact_95_upper': hi,
-                       'before_exposure': 312, 'after_exposure': 71})
+                       'before_exposure': b['pedestrian_exposure'], 'after_exposure': a['pedestrian_exposure']})
     write_csv(output / 'whole_intersection_rate_ratio.csv', ratios)
     primary = cfg['pet']['primary_radius_px']
     main_rows = [r for r in summaries if r['radius_px'] == primary]
@@ -293,8 +320,8 @@ def build_results(output, cfg, scope, roi, state, filtered, pet_output):
     with (output / 'report.md').open('x', encoding='utf-8') as stream:
         stream.write('\n'.join(lines))
     provenance = {'created_at_utc': datetime.now(timezone.utc).isoformat(),
-                  'config_file': 'configs/before_after_v1.yaml', 'config_sha256': digest(ROOT / 'configs/before_after_v1.yaml'),
-                  'scope_config_sha256': digest(ROOT / 'configs/pet_scope_v1.yaml'), 'roi_sha256': digest(ROOT / 'data/calibration/jaywalk_roi_after.json'),
+                  'config_file': config_name, 'config_sha256': digest(ROOT / config_name),
+                  'scope_config_sha256': digest(ROOT / scope_name), 'roi_sha256': digest(ROOT / roi_name),
                   'before_event_sha256': digest(before_root / 'pet_dei/pet_interactions_v2.csv'),
                   'after_event_sha256': digest(pet_output / 'pet_interactions_v2.csv'),
                   'code_commit': subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip(),

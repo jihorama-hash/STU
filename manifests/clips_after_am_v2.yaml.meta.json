@@ -1,0 +1,17 @@
+{
+  "created_at_utc": "2026-11-27T05:23:43.976603+00:00",
+  "artifact_sha256": "246e82b1ca1b6cf0adeb5a3e3718ae0bcf036659d14374fbb18c47b4cccd138c",
+  "inputs_sha256": {
+    "manifests/clips_after_am.yaml": "15fa8c0aa662022fc6ce78e8ac7dd480205d06524dc842a0fe1352403470da60",
+    "configs/before_after_am_v1.yaml": "f4d885f0a900585643369c2c5e4199acdc0fe35f6e2c833ad7bd61456819face",
+    "configs/pet_scope_after_am_v1.yaml": "6979a8adebede436ea44c3ee58ab396065e0deb26ac2cc9a916650a464cc663c"
+  },
+  "script_sha256": "9594143bde40d0acda2e28d77738b13280dd5b643b67ce491854b20be61ad135",
+  "code_commit": "a46e56160c3fce4c90c22018ce46ef32593b361b",
+  "coordinate_system": "source_px",
+  "units": [
+    "seconds",
+    "pixels"
+  ],
+  "review_status": "user_approved_interval_automatic_geometry_unreviewed"
+}

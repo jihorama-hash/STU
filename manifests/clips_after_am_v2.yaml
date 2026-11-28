@@ -1,0 +1,189 @@
+site:
+  hover_group: AFTER_AM
+  scale_verified: false
+clips:
+- clip_id: DJI_0596
+  started_at: '2026-11-24T09:08:51.953413+09:00'
+  duration_s: 290.823867
+  usable_duration_s: 290.823867
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0596.SRT
+  srt_stats:
+    latitude:
+      min: 37.631269
+      median: 37.631277
+      max: 37.631284
+    longitude:
+      min: 127.077928
+      median: 127.077943
+      max: 127.077951
+    altitude:
+      min: 45.9
+      median: 46.2
+      max: 46.4
+  altitude_warning_over_1m: false
+  gap_to_next_s: 0.066729
+  review_status: full_duration_requested_midframe_sample_only
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0596_mid_source.png
+    frame_index: 4358
+    sha256: 78bf045b7614a91fabd05ce0f66883ee6dc4fa80dbc82dc68d1dc093c741c7b8
+- clip_id: DJI_0597
+  started_at: '2026-11-24T09:13:42.759611+09:00'
+  duration_s: 290.9907
+  usable_duration_s: 290.9907
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0597.SRT
+  srt_stats:
+    latitude:
+      min: 37.631273
+      median: 37.631277
+      max: 37.631282
+    longitude:
+      min: 127.077928
+      median: 127.07793
+      max: 127.077933
+    altitude:
+      min: 45.9
+      median: 46.2
+      max: 46.5
+  altitude_warning_over_1m: false
+  gap_to_next_s: 0.06673
+  review_status: full_duration_requested_midframe_sample_only
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0597_mid_source.png
+    frame_index: 4360
+    sha256: 7adf72f69741b9c01e340aaa8f4ff05bcac5aab765be7099b62e16b694ede614
+- clip_id: DJI_0598
+  started_at: '2026-11-24T09:18:33.732507+09:00'
+  duration_s: 290.957333
+  usable_duration_s: 290.957333
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0598.SRT
+  srt_stats:
+    latitude:
+      min: 37.631273
+      median: 37.631276
+      max: 37.63128
+    longitude:
+      min: 127.077928
+      median: 127.07793
+      max: 127.077933
+    altitude:
+      min: 45.8
+      median: 46.2
+      max: 46.4
+  altitude_warning_over_1m: false
+  gap_to_next_s: 0.066728
+  review_status: full_duration_requested_midframe_sample_only
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0598_mid_source.png
+    frame_index: 4360
+    sha256: beb0dac71c7fb19e7a8e6689fb65ba265352bd9b200cfb9806c282f0ffad6164
+- clip_id: DJI_0599
+  started_at: '2026-11-24T09:23:24.672180+09:00'
+  duration_s: 271.1709
+  usable_duration_s: 205.0
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0599.SRT
+  srt_stats:
+    latitude:
+      min: 37.631077
+      median: 37.631276
+      max: 37.631278
+    longitude:
+      min: 127.07779
+      median: 127.07793
+      max: 127.077933
+    altitude:
+      min: -2.4
+      median: 46.1
+      max: 46.5
+  altitude_warning_over_1m: true
+  gap_to_next_s: 101.699901
+  review_status: user_approved_0_to_205_seconds_20261127
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0599_mid_source.png
+    frame_index: 4063
+    sha256: 7141971fca784d47d5ea1c92c90babcb81bc88c97c841e1cf5e198d37aa24912
+  excluded_tail_s: 66.17090000000002
+  usable_interval_reason: camera turns then lands after approved endpoint; original
+    unmodified
+  usable_started_at: '2026-11-24T09:23:24.672180+09:00'
+  usable_ended_at: '2026-11-24T09:26:49.672180+09:00'
+  unobserved_gap_after_usable_end_s: 167.787569
+- clip_id: DJI_0600
+  started_at: '2026-11-24T09:29:37.459749+09:00'
+  duration_s: 290.823867
+  usable_duration_s: 290.823867
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0600.SRT
+  srt_stats:
+    latitude:
+      min: 37.631278
+      median: 37.631283
+      max: 37.631287
+    longitude:
+      min: 127.077949
+      median: 127.077952
+      max: 127.077956
+    altitude:
+      min: 46.0
+      median: 46.3
+      max: 46.7
+  altitude_warning_over_1m: false
+  gap_to_next_s: 0.066721
+  review_status: full_duration_requested_midframe_sample_only
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0600_mid_source.png
+    frame_index: 4358
+    sha256: 3bd2bde1fd77119a0cf17a7bd5d30ee42f2c222539d64747729f90dcbc93b3f8
+- clip_id: DJI_0601
+  started_at: '2026-11-24T09:34:28.265881+09:00'
+  duration_s: 89.9899
+  usable_duration_s: 89.9899
+  fps: 29.97002997002997
+  frame_width: 3840
+  frame_height: 2160
+  srt_path: data/raw/after/am/DJI_0601.SRT
+  srt_stats:
+    latitude:
+      min: 37.63128
+      median: 37.631282
+      max: 37.631284
+    longitude:
+      min: 127.07795
+      median: 127.077952
+      max: 127.077954
+    altitude:
+      min: 45.9
+      median: 46.3
+      max: 46.7
+  altitude_warning_over_1m: false
+  gap_to_next_s: 0.0
+  review_status: full_duration_requested_midframe_sample_only
+  mid_frame:
+    path: outputs/task011/am_20261127_01/roi_review/DJI_0601_mid_source.png
+    frame_index: 1348
+    sha256: 71bda92cc73e9753a5bbecaba595141ec3d7bb349fa979f8ca5b6c4f2b40170b
+observation:
+  total_duration_s: 1458.585667
+  gaps_excluded: true
+  total_raw_duration_s: 1524.7565670000001
+  excluded_tail_s: 66.17090000000002
+telemetry:
+  source_manifest: raw_telemetry_after_am.csv
+revision:
+  version: 2
+  source: manifests/clips_after_am.yaml
+  user_approved: DJI_0599 0–205 seconds; other five original full intervals

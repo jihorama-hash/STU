@@ -360,9 +360,9 @@ def run() -> dict[str, object]:
         for class_name, track_id in kept_by_track:
             records = kept_by_track[(class_name, track_id)]
             gates_for_side = ped_gates if class_name in PEDESTRIAN_CLASSES else gates
-            if gates_for_side is None:
-                continue
-            for line_id, line in gates_for_side[clip]["lines"].items():
+            # No gate geometry means no crossing calculation, not no filtering.
+            lines = (gates_for_side or {}).get(clip, {}).get("lines", {})
+            for line_id, line in lines.items():
                 gate_hit = gate_result(records, line)
                 if gate_hit is None:
                     continue
@@ -473,7 +473,7 @@ def run() -> dict[str, object]:
         if not cv2.imwrite(str(overlay_path), image, [cv2.IMWRITE_JPEG_QUALITY, 90]):
             raise OSError(f"Could not write {overlay_path}")
 
-    if ped_gates and period_config.get("manual_pedestrian_exposure"):
+    if any(c.get("lines") for c in (ped_gates or {}).values()) and period_config.get("manual_pedestrian_exposure"):
         manual_cfg = period_config["manual_pedestrian_exposure"]
         manual_counts = {"northwest": int(manual_cfg["NW"]), "southwest": int(manual_cfg["SW"]), "east": int(manual_cfg["E"])}
         auto_counts: dict[str, Counter[str]] = defaultdict(Counter)
@@ -512,6 +512,19 @@ def run() -> dict[str, object]:
             "auto_minus_manual": sum(row["auto_minus_manual"] for row in comparison_rows),
         })
         write_csv(output / "pedestrian_manual_comparison.csv", comparison_rows, list(comparison_rows[0]))
+
+    if not any(c.get("lines") for c in gates.values()):
+        volume_status = {
+            "vehicle_volume_status": "NOT_OBSERVABLE", "vehicle_count": None,
+            "reason": period_config.get("vehicle_volume_reason", "gate_geometry_not_provided"),
+            "label": ("미산출(수동 집계 없음)"
+                      if period_config.get("vehicle_volume_reason") == "manual_count_not_available"
+                      else "미산출(차량 기준선 없음)"),
+            "trajectory_filters_applied": ["R1", "R2", "R3", "R4", "R5"],
+            "R4_roadway_mask_applied": True,
+        }
+        (output / "vehicle_volume_status.json").write_text(
+            json.dumps(volume_status, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     script_path = Path(__file__).resolve()
     meta = {

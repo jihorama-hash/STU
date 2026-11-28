@@ -115,22 +115,26 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output', required=True)
     parser.add_argument('--period', choices=('before', 'after'), default='after')
+    parser.add_argument('--config', default='configs/before_after_v1.yaml')
+    parser.add_argument('--source', help='Alternate candidate directory; disables afternoon-specific annotations')
+    parser.add_argument('--source-audit')
     args = parser.parse_args()
     output = ROOT / args.output
     output.mkdir(parents=True, exist_ok=False)
-    bus_ids = BUS_IDS if args.period == 'after' else {}
-    duplicates = DUPLICATES if args.period == 'after' else set()
+    bus_ids = BUS_IDS if args.period == 'after' and not args.source else {}
+    duplicates = DUPLICATES if args.period == 'after' and not args.source else set()
     if args.period == 'before':
         event_path, events, source_inputs = before_events()
     else:
-        source = ROOT / 'outputs/task011/resume_tmux_20261126_01/pet_candidates'
+        source = ROOT / (args.source or 'outputs/task011/resume_tmux_20261126_01/pet_candidates')
         event_path = source / 'candidate_events_review.csv'
         metadata = json.loads(Path(str(event_path) + '.meta.json').read_text())
         assert digest(event_path) == metadata['artifact_sha256']
         events = [r for r in read_csv(event_path) if r['radius_px'] == '64' and float(r['pet_seconds']) < 1.5]
-        assert len(events) == 9
+        if not args.source:
+            assert len(events) == 9
         source_inputs = {}
-    config_path = ROOT / 'configs/before_after_v1.yaml'
+    config_path = ROOT / args.config
     config = yaml.safe_load(config_path.read_text())
     fps = float(Fraction(str(config['tracking']['fps'])))
     step = int(config['tracking']['frame_step'])
@@ -142,7 +146,7 @@ def main():
     raw_groups = {}
     video_paths = {}
     if args.period == 'after':
-        audit = json.loads((ROOT / 'outputs/task011/resume_tmux_20261126_01/tracking/input_audit.json').read_text())
+        audit = json.loads((ROOT / (args.source_audit or 'outputs/task011/resume_tmux_20261126_01/tracking/input_audit.json')).read_text())
     else:
         audit = {'inputs_sha256': {f"data/raw/before/{r['filename']}": r['sha256'] for r in read_csv(ROOT / 'manifests/raw_videos.csv')}}
         inputs['manifests/raw_videos.csv'] = digest(ROOT / 'manifests/raw_videos.csv')
@@ -164,7 +168,7 @@ def main():
                         destination[cid][key].append(row)
             for rows in destination[cid].values():
                 rows.sort(key=lambda row: int(row['frame_index']))
-        video = ROOT / f'data/raw/{args.period}' / f'{cid}.MP4'
+        video = ROOT / config['periods'][args.period]['video_root'] / f'{cid}.MP4'
         expected = audit['inputs_sha256'][str(video.relative_to(ROOT))]
         assert digest(video) == expected
         inputs[str(video.relative_to(ROOT))] = expected
@@ -342,6 +346,21 @@ def main():
         for r in review_rows:
             lines.append(f"| {r['event_id']} | {r['clip_id']} {r['facility']} | {r['first_model_class']} #{r['first_track_id']} / {r['second_model_class']} #{r['second_track_id']} | {r['pet_seconds_auto_candidate']} | [5장]({r['contact_sheet_path']}) |")
         lines.append('')
+    if args.source:
+        lines = ['# 오전 PET 자동 후보 검토 자료', '',
+                 f'- 반경 64px, PET<1.5초, 이륜차 중복 제외 후 후보 {len(events)}건.',
+                 '- 사건당 5장: 이른 시각−1초 / 이른 시각 / 중간 / 늦은 시각 / 늦은 시각+1초.',
+                 '- 실제 관측 박스만 표시. 관측 없음: NO BOX AT THIS FRAME. 판단 칸은 공란.',
+                 '- 등록된 중간 프레임 고정 ROI·미검증 축척 사용. 확정 PET가 아니다.',
+                 '- 차량 교통량: NOT_OBSERVABLE (수동 집계 없음).', '']
+        if not review_rows:
+            for name, fields in [('review_table.csv', ['event_id','clip_id','facility','pet_seconds_auto_candidate','judgment','reviewer','notes']),
+                                 ('frame_manifest.csv',['event_id','clip_id','frame_index','observed'])]:
+                path=output/name
+                with path.open('x', encoding='utf-8-sig', newline='') as stream:
+                    csv.DictWriter(stream, fieldnames=fields).writeheader()
+                artifacts.append(path)
+            lines.append('자동 후보 없음. 미검출 부재를 의미하지 않는다.')
     readme=output/'README.md';readme.write_text('\n'.join(lines));artifacts.append(readme)
     manifest=output/'input_manifest.json'
     manifest.write_text(json.dumps({'inputs_sha256':inputs,'source_event_ids':[e['event_id'] for e in events],

@@ -1,0 +1,25 @@
+{
+  "created_at_utc": "2026-11-27T05:17:52.084940+00:00",
+  "code_commit": "a46e56160c3fce4c90c22018ce46ef32593b361b",
+  "script_sha256": "21ac7135b7500da726fcc11414a4d5a905ee21562efe353d6455784fe50faa72",
+  "inputs_sha256": {
+    "data/calibration/jaywalk_roi_after.json": "3af6e896d979dddd114201890aee8ce0ed84d2d783f1cc7061b330e85e6c1987",
+    "outputs/task011/checkpoint4_20261125_gate_and_curb_review_v2/DJI_0602_roadway_mask_draft.png": "e721a9b0a10c6e0350e963839acae44f787b73896e94808cda1705c6ee1c365d",
+    "outputs/task011/checkpoint3_20261125/DJI_0602_mid_source.png": "a53598cbf565804bc0b4ebb5bcad2fd79422615ce1ae5d0af111fae13311aa4c",
+    "configs/pet_scope_after_am_v1.yaml": "6979a8adebede436ea44c3ee58ab396065e0deb26ac2cc9a916650a464cc663c",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0596_mid_source.png": "78bf045b7614a91fabd05ce0f66883ee6dc4fa80dbc82dc68d1dc093c741c7b8",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0597_mid_source.png": "7adf72f69741b9c01e340aaa8f4ff05bcac5aab765be7099b62e16b694ede614",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0598_mid_source.png": "beb0dac71c7fb19e7a8e6689fb65ba265352bd9b200cfb9806c282f0ffad6164",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0599_mid_source.png": "7141971fca784d47d5ea1c92c90babcb81bc88c97c841e1cf5e198d37aa24912",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0600_mid_source.png": "3bd2bde1fd77119a0cf17a7bd5d30ee42f2c222539d64747729f90dcbc93b3f8",
+    "outputs/task011/am_20261127_01/roi_review/DJI_0601_mid_source.png": "71bda92cc73e9753a5bbecaba595141ec3d7bb349fa979f8ca5b6c4f2b40170b"
+  },
+  "artifact_sha256": "fd732acefbc19d68427de48140ab5ed97584f2b2f88b2e2f76e66c9877cefe0f",
+  "coordinate_system": "source_px",
+  "units": [
+    "pixels",
+    "seconds",
+    "SRT_relative_altitude_m"
+  ],
+  "review_status": "automatic_unreviewed"
+}

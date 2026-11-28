@@ -1,0 +1,56 @@
+schema: stu_pet_period_scope_v1
+version: 1
+decision_date: '2026-11-27'
+base_config: configs/before_after_am_v1.yaml
+base_config_sha256: f4d885f0a900585643369c2c5e4199acdc0fe35f6e2c833ad7bd61456819face
+comparison:
+  unit: intersection_total
+  facility_rows: breakdown_only
+  pair_facilities_between_periods: false
+  metrics:
+  - interaction_count
+  - pet_distribution
+  - conflicts_per_100_pedestrians
+  - conflicts_per_minute
+  conflict_threshold_seconds: 1.5
+  confidence_interval: poisson_exact_95
+  rate_ratio: poisson_exact_95
+periods:
+  before:
+    roi_ids:
+      crosswalk_northwest: NW
+      crosswalk_southwest: SW
+      crosswalk_east: E
+    manual_pedestrian_exposure:
+      NW: 92
+      SW: 48
+      E: 172
+    total_pedestrian_exposure: 312
+  after:
+    roi_ids:
+      crosswalk_southwest: SW
+      crosswalk_northeast: EN
+    manual_pedestrian_exposure:
+      SW: 11
+      EN: 3
+    total_pedestrian_exposure: 14
+    source_label_mapping:
+      crosswalk_southwest:
+      - A1
+      - A2
+      crosswalk_northeast:
+      - B
+    east_approach_crosswalk: absent
+    excluded_pedestrians:
+      east_separate_count: 5
+    manual_jaywalking_count:
+      SW: 1
+      EN: 0
+    vehicle_volume_status: NOT_OBSERVABLE
+    vehicle_volume_reason: manual_count_not_available
+draft_geometry:
+  buffer_m: 2.0
+  scale_m_per_px: 0.0156
+  scale_verified: false
+  scale_basis: before_provisional_scale_reused_as_unverified_after_assumption
+  buffer_rule: extend_P1_P2_and_P4_P3_edges_by_2m_each_side

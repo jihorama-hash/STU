@@ -63,7 +63,7 @@ def main() -> None:
     pcfg = cfg['periods']['after']
     clips = [c for c in yaml.safe_load((ROOT / pcfg['clip_manifest']).read_text())['clips']
              if c.get('status') != 'superseded']
-    assert len(clips) == 7
+    assert clips, "No active clips"
     output = ROOT / args.output
     output.mkdir(parents=True, exist_ok=False)
     model = ROOT / cfg['weights']['path']
@@ -152,7 +152,7 @@ def main() -> None:
         write_new(output / f'{cid}_complete.json', {'attempt': str(attempt.relative_to(ROOT)),
                   'tracks_sha256': digest(attempt / 'tracks.csv'), 'expected_processed_frames': expected_frames})
         print(f'{cid}: COMPLETE', flush=True)
-    print('ALL 7 CLIPS COMPLETE', flush=True)
+    print(f'ALL {len(clips)} CLIPS COMPLETE', flush=True)
 
 
 if __name__ == '__main__':

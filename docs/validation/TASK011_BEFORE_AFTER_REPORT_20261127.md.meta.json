@@ -1,0 +1,77 @@
+{
+  "schema": "stu_task011_integrated_report_v3",
+  "created_at_utc": "2026-11-27T02:01:09.920322+00:00",
+  "updated_at_utc": "2026-11-28T06:25:21.797681+00:00",
+  "code_commit": "a46e56160c3fce4c90c22018ce46ef32593b361b",
+  "git_dirty": true,
+  "inputs_sha256": {
+    "outputs/task011/pet_video_review_before_20261127_01/review_table.csv": "5ee3c1b35365b3d9e656683d5ae6977849ff258b7fafa19bb3ce2803da218c25",
+    "outputs/task011/pet_video_review_20261126_01/review_table.csv": "8316dfb34b8c28dec3ec3e9324d9d807589a83d5562149ccf995cc5deba22e43",
+    "outputs/task011/am_cpu_resume_20261128_01/am/video_review/review_table.csv": "de2f29c6c93ee7773568ad936d4825c5060abca264c5db3fe92b02b9fc53b4cb",
+    "outputs/task011/am_cpu_resume_20261128_01/am/video_review/review_table.csv.meta.json": "f5021a0d284017adf6c8fa5f02a699c5387a613a91fd421e8d747e2a3e35cedd",
+    "configs/before_after_v1.yaml": "14e5129f0473168d29277fe6367c8a9357ffcd2938f0a0917259cc03c455c238",
+    "configs/pet_scope_v1.yaml": "d43744ce960314b680867110f168786f5257a28351d6e9db0f420febe3af8d01",
+    "configs/pet_scope_after_am_v2.yaml": "073f9fa6570fc049b219eb5056d5a2af25d2f7bd29460e8e6cd55b6180f5dbae",
+    "manifests/clips.yaml": "6e3979b5a889ba5a9dcf4311b045f20d05a65b9a1211b6f3e3e5cafd20a47f19",
+    "manifests/clips_after.yaml": "25193d11c93cf872c14f74f2826aa3055736d31e45436161c19ae0f608df4e9a",
+    "manifests/clips_after_am_v2.yaml": "246e82b1ca1b6cf0adeb5a3e3718ae0bcf036659d14374fbb18c47b4cccd138c",
+    "outputs/task011/reviewed_pet_20261127_01/reviewed_summary.csv": "d4eebcc78a0949b019fff47d05e823aa06b935274b2e31b4a55123013ba2b489",
+    "outputs/task011/am_cpu_resume_20261128_01/am/period_facility_summary.csv": "46a9d5e53b3b77fa6e25a0f3112a3f0ba3f0fbbff6454098fd9638660825c047",
+    "outputs/task011/resume_tmux_20261126_01/pet_candidates/period_facility_summary.csv": "647ea53fd12916fcc3413bb2248059279b40a4bd918e81bba38372f3cb70c364",
+    "scripts/before_after/compare.py": "40263b0dcd8a5e96db6d7a4d705d48895c289fbda5233584144bf0d6d30f406c",
+    "scripts/diagnostics/task009_pet_dei_v2_supplement.py": "e8e29d3627f487f4f88bdcd73452493a1a13a173d6ea85ea7a05767b6a75ba7b",
+    "scripts/diagnostics/task011_update_integrated_am_report.py": "803b5ef6a1ac1c3c052edc744288689c0c7e64d28d4524aedb97a3017b0e34b5",
+    "outputs/task011/integrated_am_20261128_01/inputs.json": "b4b5878917d467cbea8c11ab2fb1832c0229d1c59481801c66c00254ce8cda6a",
+    "outputs/task011/integrated_am_20261128_01/user_decision.json": "57e78b1214e8a823d5fe80a21f91cc0a3255d83e3b00e7b38cb7650c45f036e0",
+    "outputs/task011/report_pm_primary_20261128_01/inputs.json": "49964bea65b0e863ed7d475c6a2dbf8b02128f37fca00f74c3cf024337eccd9b",
+    "scripts/diagnostics/task011_reframe_report_pm_primary.py": "8549f2caee98ca2d42de26f8161257d7f0ccae42e91d32458c748ee8e0d7af9b",
+    "outputs/task011/report_pm_primary_20261128_01/before/TASK011_BEFORE_AFTER_REPORT_20261127.md": "2173ef95b4b2ec1336c170522592f9068e5318a85fad77995307d2d6b86a9871"
+  },
+  "config_file": "configs/before_after_v1.yaml",
+  "config_sha256": "14e5129f0473168d29277fe6367c8a9357ffcd2938f0a0917259cc03c455c238",
+  "coordinate_system": "aggregate_statistics; underlying PET source_px",
+  "units": [
+    "seconds",
+    "pedestrians",
+    "percent",
+    "percentage_points",
+    "events_per_100_pedestrians",
+    "events_per_minute",
+    "pedestrians_per_minute"
+  ],
+  "review_status": "PET_events_user_confirmed_values_not_remeasured; updated_integrated_report_pending_review",
+  "new_calculation": "confirmed PET Poisson exact CI, rate ratios conditional exact CI, jaywalking Wilson/Newcombe, time-standardized pedestrian/PET rates",
+  "vehicle_action": "preserve afternoon-only table; AM and combined vehicle volume NOT_OBSERVABLE",
+  "gpu_used": false,
+  "artifact": "docs/validation/TASK011_BEFORE_AFTER_REPORT_20261127.md",
+  "artifact_sha256": "3d32e6b0ae0b1388f06cfbf3727275f06e1d2df249b5792a95398fa37e76de14",
+  "revision_history": [
+    {
+      "updated_at_utc": "2026-11-27T04:35:33.844235+00:00",
+      "previous_artifact_sha256": "dd68d9785d91273e8e67077464db492ab5aa47ae1b912ceef40186d2c0174536",
+      "artifact_sha256": "7da14b30a342b6ea2c86f01aa8c208a8c0a8df8b14635327278e6fbac14de9ea",
+      "change": "3절 분당 횡단 보행량 표·동측 포함 참고값·6월/11월 시기 차이 해석 추가; 기존 차량·무단횡단율·PET 값 유지"
+    },
+    {
+      "at_utc": "2026-11-28T06:19:11.356639+00:00",
+      "previous_artifact_sha256": "7da14b30a342b6ea2c86f01aa8c208a8c0a8df8b14635327278e6fbac14de9ea",
+      "artifact_sha256": "2173ef95b4b2ec1336c170522592f9068e5318a85fad77995307d2d6b86a9871",
+      "previous_metadata_sha256": "9009ff40014b845424d89de1aa7bf4ce2e67e56645045b83b82631675bc7590d",
+      "previous_snapshot": "outputs/task011/integrated_am_20261128_01/before/docs/validation/TASK011_BEFORE_AFTER_REPORT_20261127.md",
+      "change": "AM true_event, pooled 2/85 and 12/85 primary; stratified results and observation limitations"
+    },
+    {
+      "at_utc": "2026-11-28T06:25:21.797681+00:00",
+      "previous_artifact_sha256": "2173ef95b4b2ec1336c170522592f9068e5318a85fad77995307d2d6b86a9871",
+      "previous_metadata_sha256": "1f46b56672ff38402cb52bc7aca89b02f6943ee0f24b51cc4f6f0a02227fd114",
+      "artifact_sha256": "3d32e6b0ae0b1388f06cfbf3727275f06e1d2df249b5792a95398fa37e76de14",
+      "change": "Afternoon-only primary; AM/pooled secondary; AM exact 1458.585667s; displayed statistics unchanged",
+      "previous_snapshot": "outputs/task011/report_pm_primary_20261128_01/before/TASK011_BEFORE_AFTER_REPORT_20261127.md"
+    }
+  ],
+  "primary_comparison": "after_pm",
+  "secondary_comparisons": [
+    "after_am",
+    "after_total"
+  ]
+}
